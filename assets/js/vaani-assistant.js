@@ -1,4 +1,4 @@
-import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2/+esm";
+import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.16.1/+esm";
 
 const launcher = document.getElementById("voice-assistant-launcher");
 const panel = document.getElementById("voice-assistant-panel");
