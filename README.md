@@ -86,6 +86,15 @@ bundle exec jekyll serve
 
 Visit `http://127.0.0.1:4000`.
 
+## Vaani voice navigation
+
+The site connects to a Vaani WebRTC voice session through the Vercel function
+at `/api/vaani/session`. Add `VAANI_API_KEY` and `VAANI_AGENT_ID` as Vercel
+environment variables (and to `.env` when using `vercel dev`). The API key is
+used only by the server function and is never sent to the browser. The agent
+should support LiveKit transcription events so spoken navigation responses
+such as “Opening projects now” can trigger the matching site link.
+
 For the admin panel locally, also run (in a separate terminal):
 ```powershell
 npx decap-server

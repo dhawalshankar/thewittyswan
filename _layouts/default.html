@@ -51,6 +51,16 @@
     </p>
   </footer>
   {% include page-transition.html %}
+  <aside class="voice-assistant" aria-label="Vaani voice assistant">
+    <section class="voice-assistant-panel" id="voice-assistant-panel" hidden aria-labelledby="voice-assistant-title">
+      <h2 id="voice-assistant-title">Talk to Vaani</h2>
+      <p id="voice-assistant-status" class="voice-assistant-status" aria-live="polite">Start a conversation to ask about the site.</p>
+      <button id="voice-assistant-start" type="button">Start conversation</button>
+      <button id="voice-assistant-stop" type="button" hidden>End conversation</button>
+    </section>
+    <button class="voice-assistant-launcher" id="voice-assistant-launcher" type="button" aria-expanded="false" aria-controls="voice-assistant-panel" aria-label="Open Vaani voice assistant">Talk</button>
+  </aside>
+  <script type="module" src="{{ '/assets/js/vaani-assistant.js' | relative_url }}"></script>
 </body>
 
 </html>
