@@ -5,15 +5,61 @@ const panel = document.getElementById("voice-assistant-panel");
 const status = document.getElementById("voice-assistant-status");
 const startButton = document.getElementById("voice-assistant-start");
 const stopButton = document.getElementById("voice-assistant-stop");
+const minimizeButton = document.getElementById("voice-assistant-minimize");
+const closeButton = document.getElementById("voice-assistant-close");
+const messages = document.getElementById("voice-assistant-messages");
 
-if (launcher && panel && status && startButton && stopButton) {
+if (launcher && panel && status && startButton && stopButton && minimizeButton && closeButton && messages) {
   let room = null;
   let sessionToken = null;
   let busy = false;
   let assistantTranscript = "";
   let navigationHandled = false;
+  let callStartedAt = 0;
+  let callSequence = 0;
+  let callTimer = null;
+  const transcriptNodes = new Map();
 
   const setStatus = (message) => { status.textContent = message; };
+
+  function formatCallTime() {
+    const seconds = Math.floor((Date.now() - callStartedAt) / 1000);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+
+  function addTranscript(segments, sender, participant) {
+    const isUser = sender === "user";
+    for (const segment of segments) {
+      const text = (segment.text || "").trim();
+      if (!text) continue;
+      const key = `${callSequence}:${participant?.identity || sender}:${segment.id || `${segment.startTime || ""}-${segment.endTime || Date.now()}`}`;
+      let entry = transcriptNodes.get(key);
+      if (!entry) {
+        const emptyMessage = messages.querySelector(".voice-assistant-empty");
+        if (emptyMessage) emptyMessage.remove();
+        const row = document.createElement("div");
+        row.className = `voice-message-row ${isUser ? "user" : "assistant"}`;
+        const senderLabel = document.createElement("span");
+        senderLabel.className = "voice-message-sender";
+        senderLabel.textContent = `${isUser ? "You" : "TheWittySwan assistant"} · ${formatCallTime()}`;
+        const bubble = document.createElement("div");
+        bubble.className = "voice-message-bubble";
+        row.append(senderLabel, bubble);
+        messages.append(row);
+        entry = { row, senderLabel, bubble };
+        transcriptNodes.set(key, entry);
+      }
+      entry.senderLabel.textContent = `${isUser ? "You" : "TheWittySwan assistant"} · ${formatCallTime()}`;
+      entry.bubble.textContent = text;
+    }
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function setPanelOpen(open) {
+    panel.hidden = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) startButton.focus();
+  }
 
   async function requestSession(action, token) {
     const response = await fetch("/api/vaani/session", {
@@ -30,6 +76,10 @@ if (launcher && panel && status && startButton && stopButton) {
     if (busy) return;
     busy = true;
     startButton.disabled = true;
+    if (callTimer) {
+      clearInterval(callTimer);
+      callTimer = null;
+    }
     try {
       if (room) {
         room.disconnect();
@@ -49,18 +99,21 @@ if (launcher && panel && status && startButton && stopButton) {
     }
   }
 
-  launcher.addEventListener("click", () => {
-    const opening = panel.hidden;
-    panel.hidden = !opening;
-    launcher.setAttribute("aria-expanded", String(opening));
-    if (opening) startButton.focus();
+  launcher.addEventListener("click", () => setPanelOpen(panel.hidden));
+  minimizeButton.addEventListener("click", () => setPanelOpen(false));
+  closeButton.addEventListener("click", async () => {
+    if (busy) return;
+    if (sessionToken || room) await endConversation("Conversation ended.");
+    setPanelOpen(false);
   });
 
   startButton.addEventListener("click", async () => {
     if (busy) return;
     busy = true;
     startButton.disabled = true;
-    setStatus("Connecting to Vaani… allow microphone access when prompted.");
+    callStartedAt = Date.now();
+    callSequence += 1;
+    setStatus("Connecting · allow microphone access when prompted");
     try {
       const session = await requestSession("create");
       sessionToken = session.sessionToken;
@@ -72,7 +125,9 @@ if (launcher && panel && status && startButton && stopButton) {
         if (track.kind === Track.Kind.Audio) track.attach();
       });
       room.on(RoomEvent.TranscriptionReceived, (segments, participant) => {
-        if (participant?.isLocal || navigationHandled) return;
+        const sender = participant?.isLocal ? "user" : "assistant";
+        addTranscript(segments, sender, participant);
+        if (sender === "user" || navigationHandled) return;
         assistantTranscript = `${assistantTranscript} ${segments.map((segment) => segment.text || "").join(" ")}`.slice(-500);
         const text = assistantTranscript.toLowerCase();
         const match = text.match(/\bopening\s+(home|netsec|projects|literature|glossary|recommends|now)\s+now\b/);
@@ -85,19 +140,20 @@ if (launcher && panel && status && startButton && stopButton) {
         }
       });
       room.on(RoomEvent.Disconnected, () => {
-        if (sessionToken && !busy) endConversation("The voice connection ended.");
+        if (sessionToken && !busy) endConversation("Connection ended");
       });
       await room.connect(credentials.url, credentials.token);
       await room.localParticipant.setMicrophoneEnabled(true);
       startButton.hidden = true;
       stopButton.hidden = false;
-      setStatus("You’re connected. Ask Vaani about a page or article.");
+      setStatus(`Live conversation · ${formatCallTime()}`);
+      callTimer = window.setInterval(() => setStatus(`Live conversation · ${formatCallTime()}`), 1000);
     } catch (error) {
       if (room) room.disconnect();
       room = null;
       if (sessionToken) await requestSession("disconnect", sessionToken).catch(() => {});
       sessionToken = null;
-      setStatus(error.message || "Could not start the voice session.");
+      setStatus(error.message || "Connection failed");
     } finally {
       startButton.disabled = false;
       busy = false;

@@ -51,14 +51,29 @@
     </p>
   </footer>
   {% include page-transition.html %}
-  <aside class="voice-assistant" aria-label="Vaani voice assistant">
-    <section class="voice-assistant-panel" id="voice-assistant-panel" hidden aria-labelledby="voice-assistant-title">
-      <h2 id="voice-assistant-title">Talk to Vaani</h2>
-      <p id="voice-assistant-status" class="voice-assistant-status" aria-live="polite">Start a conversation to ask about the site.</p>
-      <button id="voice-assistant-start" type="button">Start conversation</button>
-      <button id="voice-assistant-stop" type="button" hidden>End conversation</button>
+  <aside class="voice-assistant" aria-label="TheWittySwan assistant">
+    <section class="voice-assistant-panel" id="voice-assistant-panel" hidden role="dialog" aria-labelledby="voice-assistant-title">
+      <header class="voice-assistant-header">
+        <img class="voice-assistant-logo" src="{{ '/assets/img/thewittyswan.png' | relative_url }}" alt="">
+        <div class="voice-assistant-heading">
+          <h2 id="voice-assistant-title">TheWittySwan assistant</h2>
+          <p id="voice-assistant-status" class="voice-assistant-status" aria-live="polite">Ready when you are</p>
+        </div>
+        <button class="voice-assistant-icon-button" id="voice-assistant-minimize" type="button" aria-label="Minimize assistant">—</button>
+        <button class="voice-assistant-icon-button" id="voice-assistant-close" type="button" aria-label="Close assistant">×</button>
+      </header>
+      <div class="voice-assistant-messages" id="voice-assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <p class="voice-assistant-empty">Start a voice conversation. Your conversation will appear here.</p>
+      </div>
+      <div class="voice-assistant-controls">
+        <button class="voice-assistant-start" id="voice-assistant-start" type="button">Start talking</button>
+        <button class="voice-assistant-stop" id="voice-assistant-stop" type="button" hidden>End conversation</button>
+      </div>
     </section>
-    <button class="voice-assistant-launcher" id="voice-assistant-launcher" type="button" aria-expanded="false" aria-controls="voice-assistant-panel" aria-label="Open Vaani voice assistant">Talk</button>
+    <button class="voice-assistant-launcher" id="voice-assistant-launcher" type="button" aria-expanded="false" aria-controls="voice-assistant-panel" aria-label="Open TheWittySwan assistant">
+      <img src="{{ '/assets/img/thewittyswan.png' | relative_url }}" alt="">
+      <span>TheWittySwan assistant</span>
+    </button>
   </aside>
   <script type="module" src="{{ '/assets/js/vaani-assistant.js' | relative_url }}"></script>
 </body>
