@@ -1,5 +1,7 @@
 import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.16.1/+esm";
 
+const MAX_CALL_DURATION_MS = 150 * 1000;
+const CALL_LIMIT_NOTICE = "You can use it more if you hire Dhawal.";
 const launcher = document.getElementById("voice-assistant-launcher");
 const panel = document.getElementById("voice-assistant-panel");
 const status = document.getElementById("voice-assistant-status");
@@ -59,6 +61,22 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
     if (open) startButton.focus();
+  }
+
+  function finishAtCallLimit() {
+    if (callTimer) {
+      clearInterval(callTimer);
+      callTimer = null;
+    }
+    addTranscript([{ id: `call-limit-${callSequence}`, text: CALL_LIMIT_NOTICE }], "assistant", { identity: `call-limit-${callSequence}` });
+    setStatus("Call limit reached · 2:30");
+    if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+      window.speechSynthesis.cancel();
+      const announcement = new SpeechSynthesisUtterance(CALL_LIMIT_NOTICE);
+      announcement.lang = "en-IN";
+      window.speechSynthesis.speak(announcement);
+    }
+    void endConversation("Call limit reached · 2:30");
   }
 
   async function requestSession(action, token) {
@@ -147,7 +165,13 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
       startButton.hidden = true;
       stopButton.hidden = false;
       setStatus(`Live conversation · ${formatCallTime()}`);
-      callTimer = window.setInterval(() => setStatus(`Live conversation · ${formatCallTime()}`), 1000);
+      callTimer = window.setInterval(() => {
+        if (Date.now() - callStartedAt >= MAX_CALL_DURATION_MS) {
+          finishAtCallLimit();
+          return;
+        }
+        setStatus(`Live conversation · ${formatCallTime()}`);
+      }, 1000);
     } catch (error) {
       if (room) room.disconnect();
       room = null;
@@ -163,5 +187,6 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
   stopButton.addEventListener("click", () => endConversation());
   window.addEventListener("pagehide", () => {
     if (room) room.disconnect();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   });
 }
