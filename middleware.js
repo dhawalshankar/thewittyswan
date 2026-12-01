@@ -1,4 +1,5 @@
 export const config = {
+  runtime: "edge",
   matcher: "/admin/:path*",
 };
 
