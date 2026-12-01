@@ -218,7 +218,8 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
         if (sender === "user") return;
         assistantTranscript = `${assistantTranscript} ${segments.map((segment) => segment.text || "").join(" ")}`.slice(-500);
         const text = assistantTranscript.toLowerCase();
-        if (/\byou can leave one message for dhaw[a]?l here\b/.test(text)) revealMessageForm();
+        const messageOffer = /\byou can leave one message for dhaw[a]?l here\b|\bpass that along for you\b|\bpass your message(?: and (?:your )?(?:email|phone|contact details))? along\b/;
+        if (messageOffer.test(text)) revealMessageForm();
         if (navigationHandled) return;
         const match = text.match(/\bopening\s+(home|netsec|projects|literature|glossary|recommends|now)\s+now\b/);
         if (!match) return;
