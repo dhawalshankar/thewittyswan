@@ -65,6 +65,17 @@
       <div class="voice-assistant-messages" id="voice-assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
         <p class="voice-assistant-empty">Start a voice conversation. Your conversation will appear here.</p>
       </div>
+      <form class="voice-assistant-message-form" id="voice-assistant-message-form" hidden>
+        <label for="voice-assistant-message-name">Your name</label>
+        <input id="voice-assistant-message-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+        <label for="voice-assistant-message">Your message <span>(200 characters max)</span></label>
+        <textarea id="voice-assistant-message" name="message" maxlength="200" rows="3" required></textarea>
+        <div class="voice-assistant-message-meta">
+          <span id="voice-assistant-message-count">0 / 200</span>
+          <span id="voice-assistant-message-status" role="status" aria-live="polite"></span>
+        </div>
+        <button class="voice-assistant-message-send" id="voice-assistant-message-send" type="submit">Send message</button>
+      </form>
       <div class="voice-assistant-controls">
         <button class="voice-assistant-start" id="voice-assistant-start" type="button">Start talking</button>
         <button class="voice-assistant-stop" id="voice-assistant-stop" type="button" hidden>End conversation</button>

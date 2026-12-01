@@ -10,8 +10,14 @@ const stopButton = document.getElementById("voice-assistant-stop");
 const minimizeButton = document.getElementById("voice-assistant-minimize");
 const closeButton = document.getElementById("voice-assistant-close");
 const messages = document.getElementById("voice-assistant-messages");
+const messageForm = document.getElementById("voice-assistant-message-form");
+const messageNameInput = document.getElementById("voice-assistant-message-name");
+const messageInput = document.getElementById("voice-assistant-message");
+const messageCount = document.getElementById("voice-assistant-message-count");
+const messageStatus = document.getElementById("voice-assistant-message-status");
+const messageSendButton = document.getElementById("voice-assistant-message-send");
 
-if (launcher && panel && status && startButton && stopButton && minimizeButton && closeButton && messages) {
+if (launcher && panel && status && startButton && stopButton && minimizeButton && closeButton && messages && messageForm && messageNameInput && messageInput && messageCount && messageStatus && messageSendButton) {
   let room = null;
   let sessionToken = null;
   let busy = false;
@@ -20,6 +26,9 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
   let callStartedAt = 0;
   let callSequence = 0;
   let callTimer = null;
+  let messageSent = false;
+  let messageSending = false;
+  let emailJsConfig = null;
   const transcriptNodes = new Map();
 
   const setStatus = (message) => { status.textContent = message; };
@@ -62,6 +71,59 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
     launcher.setAttribute("aria-expanded", String(open));
     if (open) startButton.focus();
   }
+
+  function revealMessageForm() {
+    if (messageSent) return;
+    messageForm.hidden = false;
+    messageInput.focus();
+    messageForm.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  async function getEmailJsConfig() {
+    if (emailJsConfig) return emailJsConfig;
+    const response = await fetch("/api/vaani/emailjs-config");
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Email delivery is not configured yet.");
+    emailJsConfig = result;
+    return emailJsConfig;
+  }
+
+  messageInput.addEventListener("input", () => {
+    messageCount.textContent = `${messageInput.value.length} / 200`;
+  });
+
+  messageForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = messageNameInput.value.trim();
+    const message = messageInput.value.trim();
+    if (messageSending || messageSent || !name || name.length > 80 || !message || message.length > 200) return;
+    messageSending = true;
+    messageSendButton.disabled = true;
+    messageStatus.textContent = "Sending…";
+    try {
+      const emailConfig = await getEmailJsConfig();
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: emailConfig.serviceId,
+          template_id: emailConfig.templateId,
+          user_id: emailConfig.publicKey,
+          template_params: { name, message },
+        }),
+      });
+      if (!response.ok) throw new Error("EmailJS send failed");
+      messageSent = true;
+      messageForm.hidden = true;
+      messageStatus.textContent = "Your message has been sent to Dhawal.";
+      addTranscript([{ id: `message-sent-${callSequence}`, text: "Your message has been sent to Dhawal." }], "assistant", { identity: `message-sent-${callSequence}` });
+    } catch (error) {
+      messageStatus.textContent = error.message || "Could not send your message. Please try again.";
+      messageSendButton.disabled = false;
+    } finally {
+      messageSending = false;
+    }
+  });
 
   function finishAtCallLimit() {
     if (callTimer) {
@@ -131,6 +193,14 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
     startButton.disabled = true;
     callStartedAt = Date.now();
     callSequence += 1;
+    messageSent = false;
+    messageSending = false;
+    messageForm.hidden = true;
+    messageNameInput.value = "";
+    messageInput.value = "";
+    messageCount.textContent = "0 / 200";
+    messageStatus.textContent = "";
+    messageSendButton.disabled = false;
     setStatus("Connecting · allow microphone access when prompted");
     try {
       const session = await requestSession("create");
@@ -145,9 +215,11 @@ if (launcher && panel && status && startButton && stopButton && minimizeButton &
       room.on(RoomEvent.TranscriptionReceived, (segments, participant) => {
         const sender = participant?.isLocal ? "user" : "assistant";
         addTranscript(segments, sender, participant);
-        if (sender === "user" || navigationHandled) return;
+        if (sender === "user") return;
         assistantTranscript = `${assistantTranscript} ${segments.map((segment) => segment.text || "").join(" ")}`.slice(-500);
         const text = assistantTranscript.toLowerCase();
+        if (/\byou can leave one message for dhaw[a]?l here\b/.test(text)) revealMessageForm();
+        if (navigationHandled) return;
         const match = text.match(/\bopening\s+(home|netsec|projects|literature|glossary|recommends|now)\s+now\b/);
         if (!match) return;
         const destination = [...document.querySelectorAll(".site-header nav a")]

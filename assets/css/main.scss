@@ -590,6 +590,32 @@ main li strong {
   background: var(--accent);
   color: #fff;
 }
+.voice-assistant-message-form {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.voice-assistant-message-form[hidden] { display: none; }
+.voice-assistant-message-form label { font-size: 0.88rem; font-weight: 600; }
+.voice-assistant-message-form label span { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; }
+.voice-assistant-message-form input,
+.voice-assistant-message-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.voice-assistant-message-form textarea { resize: vertical; }
+.voice-assistant-message-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.voice-assistant-message-form input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.voice-assistant-message-meta { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--text-muted); font-size: 0.76rem; }
+.voice-assistant-message-send { min-height: 2.5rem; padding: 0.45rem 0.9rem; }
 .voice-assistant-controls {
   padding: 0.8rem 1rem 0.95rem;
   border-top: 1px solid var(--border);

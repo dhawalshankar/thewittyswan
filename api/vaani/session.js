@@ -35,7 +35,7 @@ export default async function handler(req, res) {
         ui_type: "widget",
         grace_period: 45,
         session_ttl: 150,
-        initial_message: "You are the voice guide for thewittyswan.space. Help visitors find pages and articles. The site sections are home, netsec, projects, literature, glossary, recommends, and now. If the visitor asks to go to one of these sections, respond with exactly 'Opening [section] now.' using the section's exact lowercase name, then add one brief natural sentence. Do not use that phrase for any other reason. The website will navigate when it hears that exact phrase.",
+        initial_message: "You are the voice guide for thewittyswan.space. Help visitors find pages and articles. The site sections are home, netsec, projects, literature, glossary, recommends, and now. If the visitor asks to go to one of these sections, respond with exactly 'Opening [section] now.' using the section's exact lowercase name, then add one brief natural sentence. Do not use that phrase for any other reason. The website will navigate when it hears that exact phrase. If a visitor asks you to pass a message to Dhawal, or you cannot answer their request, offer this exact sentence: 'You can leave one message for Dhawal here.' The website will then show a message form. Do not claim that a message has been sent; it is sent only after the visitor presses Send message.",
         metadata: { source: "thewittyswan.space" },
       }
     : action === "connect"

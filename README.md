@@ -95,6 +95,13 @@ used only by the server function and is never sent to the browser. The agent
 should support LiveKit transcription events so spoken navigation responses
 such as “Opening projects now” can trigger the matching site link.
 
+The assistant's one-message form sends through EmailJS. Add these Vercel
+environment variables: `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, and
+`EMAILJS_PUBLIC_KEY`. The config function exposes these public EmailJS values
+to the widget; do not put an EmailJS private key or SMTP password in the site.
+Set the template recipient to `dhawalmannu@gmail.com`, From Name to `{{name}}`,
+and the body to `{{message}}`.
+
 For the admin panel locally, also run (in a separate terminal):
 ```powershell
 npx decap-server
