@@ -41,76 +41,12 @@ Language exchange and learning platform featuring real‑time chat, reciprocal m
 
 ---
 
-### [Cosmo India Prakashan - E-Commerce and AI Inventory Platform](https://cosmoindiaprakashan.in)
-
-AI‑powered publishing and e‑commerce platform for a family publishing house with polyglot persistence, cryptographic Razorpay payment verification, and staff‑reviewed Gemini product catalog workflows.
-
-- Deployed a live storefront on Vercel with serverless APIs and MongoDB orders; verified Razorpay payments with HMAC‑SHA256 and served 400+ visits.
-- Designed an Express admin API with JWT RBAC and polyglot persistence: PostgreSQL inventory and MongoDB orders; added staff‑reviewed Gemini product entry.
-- **impact:** Transformed a traditional publishing business into an active digital storefront with cryptographic payment verification and an AI‑assisted operational layer.
-- **built with:** React · Node.js · MongoDB · Supabase (PostgreSQL) · Razorpay · Gemini API · JWT · Nodemailer SMTP · Vercel
-
----
-
-### [thewittyswan Terminal](https://thewittyswan.space/terminal)
-
-Go/xterm.js portfolio with a virtual filesystem and rate‑limited network diagnostics; GitHub Actions runs Go checks and deploys main‑branch changes to a GCP VM via SSH.
-
-- **impact:** A personal corner of the internet where writing and engineering don’t have to live in separate rooms.
-- **built with:** Go · xterm.js · GCP Compute Engine · GitHub Actions · Caddy · systemd
-
----
-
-### [GolangForAll](https://golangforall.in)
-
-Community and learning platform for Go developers with authenticated technical writing, community updates, and interactive sandbox integration for 200+ users.
-
-- **impact:** Connected learning, writing, and hands‑on coding for a growing Go developer community.
-- **built with:** Go · React · Docusaurus · PostgreSQL · Cloudinary · Docker · AWS · Caddy · systemd
-
----
-
-### [Cape Comorin School Records](https://capecomorinschool.com)
-
-Digitisation platform modernising school records. Multimodal Gemini OCR for 100+ handwritten records, RapidFuzz‑ranked search for ~30s lookup, Firebase auth and RBAC for 10+ staff, and calendar‑grounded AI notice generation with Groq Llama and WeasyPrint.
-
-- **impact:** Converted decades of paper archives into an instantaneous, searchable digital workflow for school administrators.
-- **built with:** Next.js · Flask · FastAPI · Gemini API · Groq (Llama API) · RapidFuzz · Neon PostgreSQL · Turso · Firebase · Cloudinary · WeasyPrint
-
----
-
-### [Churn](https://pypi.org/project/churn-cli/)
-
-CLI published on PyPI (churn-cli) for interview prep, automated documentation generation, and repo health scoring across local and GitHub repositories using Gemini, Groq, and OpenAI models. 144 downloads/month.
-
-- **impact:** Brought LLM repository analysis into native command‑line developer workflows.
-- **built with:** Python · Gemini API · Groq API · OpenAI API · PyPI · CLI
-
----
-
-### [AuralAce](https://auralace.vercel.app)
-
-Audio signal processing platform implementing FFT equalisation, convolution reverb, waveform visualisation and interactive before‑and‑after playback.
-
-- **impact:** Turned abstract audio‑processing operations into an interactive experiment that can be heard rather than merely described.
-- **built with:** Python · FastAPI · NumPy · SciPy · librosa · Next.js · Web Audio API
-
----
-
-### ElectiveXchange
-
-Two‑way elective course matcher with priority‑ranked preferences, real‑time updates, and Firebase authentication. 300+ organic signups.
-
-- **built with:** React · Tailwind CSS · Firebase Auth · Firestore · Vercel
-
----
-
 <h2 id="work-experience">work experience</h2>
 
 ### IT Operations Support Intern — Cape Comorin Children School
 *Jun 2026 – Aug 2026 · Kanpur (Hybrid)*
 
-- Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup.
+- Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30–second lookup.
 - Implemented Firebase‑verified auth and RBAC for student and register workflows; designed the admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary.
 - Created staff‑reviewed AI notices with Groq’s Llama API and WeasyPrint PDFs; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds.
 - **Tech:** Next.js · Flask · FastAPI · Gemini API · Groq (Llama API) · RapidFuzz · Firebase · Turso · Neon PostgreSQL · Cloudinary · WeasyPrint · GitHub Actions · TypeScript
@@ -128,22 +64,8 @@ Two‑way elective course matcher with priority‑ranked preferences, real‑tim
 
 <h2 id="technical-skills">technical skills</h2>
 
-- **Languages:** Python · Java · SQL · JavaScript · Go
-- **Backend & APIs:** Node.js · Express.js · FastAPI · Flask · REST APIs · WebSocket · CRON Jobs · Microservices · node-cron
-- **Databases:** MongoDB · PostgreSQL · Turso (LibSQL) · Supabase · Neon
-- **Authentication & Security:** JWT · OAuth 2.0 · Clerk · Firebase · HMAC-SHA256 · RBAC
-- **AI & Integrations:** Gemini API (Multimodal) · Payment Gateway · RapidFuzz · Cloudinary · Groq API · Sarvam AI · Nodemailer SMTP · Bulbul TTS · Google Cloud translation APIs
-- **CS Fundamentals:** Computer Networks · Operating Systems · Object Oriented Programming
-- **DevOps & Cloud:** Docker · Git · Linux · Caddy · systemd · AWS (EC2) · GCP Compute Engine · Render · Shell Scripting · CI/CD · Vercel · GitHub Actions
 
 ---
 
 <h2 id="achievements">achievements & honors</h2>
 
-- **Google BigCode:** Ranked in the top 1,500 globally (2026).
-- **HirePro HackVega 2.0:** Round 3 Finalist (2026).
-- **Adobe Education Summit:** Selected among the top 300 of 19,000+ nationwide applicants for Adobe’s Education Summit at its Noida HQ, focused on Adobe Firefly and developer communities. (2026)
-- **Churn (PyPI):** CLI for interview prep, doc generation, and repo health scoring; 144 downloads/month. (2026)
-- **UAV Certification, CDAC Noida:** Certified UAV Pilot by C-DAC, Noida (2024). ArduPilot/Pixhawk flight control and DGCA drone rules.
-- **LeetCode:** Peak contest rating of 1713 and earned the 50 Days Badge. (2026)
-- **Agentic AI Workflows:** Shipped agentic AI workflows across multiple platforms. (2026)
