@@ -5,211 +5,173 @@ categories:
   - literature
 layout: post
 ---
-## A Little Story of Applications, Opportunities, and Serendipity
+# An Invitation to Adobe and the People Who Think Differently
 
-### Nearly 19,000 students applied for Adobe's Student Insider programme. I wasn't selected for the cohort, but my application brought me an invitation to Adobe's Noida headquarters.
+I have always been fascinated by people who refuse to be defined by a single discipline.
 
-*Sometimes, an unexpected email can make an otherwise ordinary day rather interesting.*
+The engineer who writes poetry. The artist who builds products. The entrepreneur who works towards social change. The linguist experimenting with artificial intelligence.
 
-There is something rather fascinating about applying for opportunities. You spend time putting together your application, writing about your interests, sharing your work, and explaining why you would like to be associated with a particular organisation.
+There is something particularly interesting about people who bring together seemingly unrelated worlds.
 
-And then you wait.
+Perhaps it is because my own interests have never followed a particularly straight path.
 
-Sometimes, the answer is yes. Sometimes, it is no. And occasionally, something rather unexpected happens.
+I study Electronics and Communication Engineering. I spend considerable time building software, exploring artificial intelligence and working on technology products. But I also write poetry, read literature, build communities around languages, and occasionally find myself discussing ideas that have very little to do with engineering.
 
-This is one such story.
+For a long time, I wondered whether this was a distraction from the conventional path.
 
-A few months ago, I applied for the **Adobe Student Insider programme**, hoping to become a part of Adobe's global student community.
+An invitation from Adobe made me look at it a little differently.
 
-As someone who enjoys building things with technology, experimenting with artificial intelligence, and exploring the relationship between creativity and software, the programme seemed like a wonderful opportunity.
+## The Application
 
-Adobe, after all, is a name that needs little introduction.
+A few months ago, I applied for the Adobe Student Insider programme.
 
-From Photoshop and Illustrator to Premiere Pro and its increasingly fascinating experiments with generative AI, Adobe has played an extraordinary role in shaping the modern creative landscape.
+Adobe has always been an interesting company to me. Its products have shaped the way people create, communicate and express themselves. Its recent work in generative AI has made the relationship between technology and creativity even more fascinating.
 
-Naturally, I wanted to be a part of that ecosystem.
+I wanted to become part of its student community.
 
-## Nearly 19,000 Applications!
+I submitted my application, sharing my work, interests and experiences.
 
-On September 23, I received an email from Christina Peña, representing Adobe's Global Student Community team.
+I didn't quite know what to expect.
 
-The first thing that caught my attention was a rather interesting statistic.
+## An Unexpected Invitation
 
-**Nearly 19,000 students had applied for the Adobe Student Insider programme in India!**
+On September 23, I received a response from Adobe's Global Student Community team.
 
-The response had been so overwhelming that Adobe had expanded its India cohort to accommodate 100 Student Insiders.
+Nearly 19,000 students had applied for the programme across India.
 
-Unfortunately, I wasn't among the selected students.
+Adobe had expanded its cohort to accommodate 100 Student Insiders.
 
-Now, I would be lying if I said I wasn't a little disappointed. One always hopes for a favourable response after putting together an application and sharing one's work.
+I wasn't selected for the Insider cohort. However, my application had made it among the top 300 applicants being considered for the Adobe Education Summit.
 
-But there was something rather unusual about this particular email.
+The team also extended a special invitation to attend the summit in Noida.
 
-Instead of ending with a conventional rejection, it went on to say:
+I was delighted!
 
-> But we would still really love to meet you in person.
+But what interested me most was something I learnt about the people who were becoming part of this community.
 
-And that changed everything.
+## Not Just Engineers
 
-## An Invitation to Adobe!
+When we think of student communities at technology companies, we generally imagine engineering students, programmers and aspiring software developers.
 
-As the team went through my application, they decided to extend a special invitation for me to attend the **Adobe Education Summit 2026** at their Noida headquarters.
+The Adobe community offered a rather different picture.
 
-I was invited to join the selected Student Insiders and other students from across Delhi NCR for an afternoon of conversations, creative experiences, and interactions with Adobe teams.
+There were designers, students from Delhi University's Arts backgrounds, creative professionals and people pursuing unconventional journeys.
 
-<div align="center">
+I remember learning about a girl who was already running an NGO!
 
-<img src="https://media.licdn.com/dms/image/v2/D4D22AQGCI2PJC5WMiQ/feedshare-shrink_800/B4DaERfsFqKgAk-/0/1791294882454?e=1798070400&v=beta&t=loaRyqrgwCQq5LkF-BZoGbzruyPhl9WlDQeL-qfZiww" alt="Dhawal Shukla at Adobe Education Summit 2026" width="680" style="display:block;width:100%;max-width:680px;height:auto;margin:24px auto;border-radius:12px;object-fit:contain;">
+That was particularly fascinating.
 
-*Dhawal Shukla — Adobe Education Summit 2026.*
+These people did not necessarily share the same academic qualifications or professional ambitions.
 
-</div>
+Some were working towards social impact. Others were exploring design, education, technology and entrepreneurship.
 
-The invitation was for October 6, 2026, at:
+And then there were engineers like me.
 
-**Adobe Systems India Pvt. Ltd.**
+What connected these individuals was not a common degree or a particular career path.
 
-Plot No. 05, Block A, Sector 132,  
-Noida, Uttar Pradesh 201304.
+It was the diversity of their interests and the ideas they were pursuing.
 
-I promptly completed my RSVP.
+I found that refreshing.
 
-A few days later, Avril Jacob from Adobe sent another email confirming my participation, along with the complete event schedule and transportation arrangements.
+Adobe seemed to be bringing together people with interesting intersections of interests, unusual experiences and ideas that could not simply be described through their academic qualifications.
 
-It was official!
+It wasn't just about finding another group of engineers.
 
-## What Was in Store?
+It was about bringing together people who had something different to contribute.
 
-The Adobe Education Summit promised an interesting afternoon bringing together students, Adobe leaders, and people working across creativity, artificial intelligence, education, and careers.
+## Where I Fit In
 
-The programme included several activities:
+I suppose this resonated with me because my own journey has been rather interdisciplinary.
 
-- Hands-on creative experiences around the Adobe campus.
-- An opportunity to explore Adobe Firefly.
-- A professional headshot experience.
-- A candid panel discussion on the future of creativity, AI, and careers.
-- An interactive creative session.
-- Conversations with Adobe leaders about the future of its Global Student Community.
-- Networking with Adobe teams and fellow students.
+I am pursuing Electronics and Communication Engineering at Jaypee Institute of Information Technology, Noida.
 
-I was particularly interested in the conversations around artificial intelligence and creativity.
+But much of my university life has revolved around things beyond the conventional engineering curriculum.
 
-Having spent considerable time experimenting with AI-powered applications and building software myself, I find this intersection fascinating.
+I founded VartaLang, a language-learning and exchange platform that brings together language enthusiasts through multilingual conversations and courses.
 
-There is a larger question that interests me: as machines become increasingly capable of generating images, text, music, and even software, what exactly happens to human creativity?
+What started as an idea has gradually grown into a platform supporting 33 languages, with real-time communication, translation, speech technologies and AI-powered features.
 
-Does technology merely make creative work easier, or does it fundamentally change the way we imagine and express ourselves?
+VartaLang was selected for the Sarvam Startup Program and received $1,000 in Microsoft for Startups Azure credits.
 
-These are questions worth discussing, and I was looking forward to hearing different perspectives.
+I have also worked on developer communities, backend applications, AI-integrated systems and educational technology.
 
-## A Little Glimpse of Adobe's Noida Presence
+But there is another side to me.
 
-Adobe has a considerable presence in India, with Noida being one of its important technology and innovation centres.
+I have always been deeply interested in literature, poetry, languages and storytelling.
 
-The company has continued to invest in its Indian operations, including the opening of another Noida campus in Sector 129 in 2026.
+My writing journey began when I was twelve. I have since been published in Amar Ujala and have spent years exploring Hindi literature.
 
-Here are a few glimpses of Adobe's Noida workplaces.
+I find it rather amusing that an engineering student who spends considerable time writing software also spends evenings reading poetry!
 
-<div align="center">
+Perhaps these interests are not as unrelated as they initially appear.
 
-<img src="https://media.glassdoor.com/l/32/12/26/71/noida-sector-25a-office.jpg" alt="Adobe office architecture in Noida" width="720" style="display:block;width:100%;max-width:720px;height:360px;margin:24px auto;border-radius:12px;object-fit:cover;">
+Technology is ultimately built for people. Understanding their languages, cultures, behaviour and aspirations can be just as important as understanding the technology itself.
 
-*Adobe's colourful office architecture in Noida.*
+## The Summit
 
-</div>
+The invitation was for the Adobe Education Summit 2026, scheduled for October 6.
 
-<div align="center">
+A few days later, Adobe confirmed my participation and shared the event arrangements.
 
-<img src="https://news.adobe.com/en/apac/news/2026/04/media_115c1f27983fb0efd58c9e57200e765a25444771a.jpg?format=jpg&optimize=medium&width=750" alt="Adobe Noida campus interior" width="720" style="display:block;width:100%;max-width:720px;height:auto;margin:24px auto;border-radius:12px;object-fit:contain;">
+<figure>
+<img src="https://media.licdn.com/dms/image/v2/D4D22AQGCI2PJC5WMiQ/feedshare-shrink_800/B4DaERfsFqKgAk-/0/1791294882454?e=1798070400&v=beta&t=loaRyqrgwCQq5LkF-BZoGbzruyPhl9WlDQeL-qfZiww" alt="Adobe Education Summit 2026" width="800">
+<figcaption><em>A glimpse of the Adobe Education Summit.</em></figcaption>
+</figure>
 
-*An inviting office space at Adobe's newer Noida campus.*
+The programme included creative experiences, an Adobe Firefly activation, professional headshots and interactive sessions.
 
-</div>
+There was also a panel discussion on the future of creativity, AI and careers.
 
-<div align="center">
+I was particularly looking forward to the opportunity to engage with people from such varied backgrounds.
 
-<img src="https://akm-img-a-in.tosshub.com/indiatoday/styles/medium_crop_simple/public/2026-05/adobe_office_noida_5.jpg?VersionId=bcBdF4293CnpqRma_.GS.vU3eHhBu6FZ&size=750%3A%2A" alt="Adobe collaborative office space in Noida" width="720" style="display:block;width:100%;max-width:720px;height:360px;margin:24px auto;border-radius:12px;object-fit:cover;">
+## Beyond Disciplines
 
-*One of the collaborative spaces at the Sector 129 campus.*
+One thing I find fascinating about creativity is that it rarely respects disciplinary boundaries.
 
-</div>
+A designer might see a possibility that an engineer overlooks.
 
-## Creativity in the Age of Artificial Intelligence
+Someone working in education might identify a problem that a developer has never encountered.
 
-One of the things I find particularly interesting about Adobe is how it has approached the changing relationship between technology and creativity.
+A writer might approach a technological problem through a completely different lens.
 
-For decades, Adobe's products have been used by designers, photographers, filmmakers, illustrators, and creative professionals around the world.
+And sometimes, the most interesting ideas emerge precisely from these intersections.
 
-But the arrival of generative AI has introduced an entirely new dimension.
+We often spend years trying to become exceptionally good at one thing. There is certainly value in specialisation. But I wonder if we sometimes underestimate what happens when people bring their different experiences into the same room.
 
-Consider Adobe Firefly.
-
-<div align="center">
-
-<img src="https://blog.adobe.com/en/publish/2025/04/24/media_136dd1e26629cdd392f028c3bf1109cd390a62e88.png?format=pjpg&optimize=medium&width=1200" alt="Adobe Firefly generative AI artwork" width="720" style="display:block;width:100%;max-width:720px;height:auto;margin:24px auto;border-radius:12px;object-fit:contain;">
-
-*Exploring the creative possibilities of Adobe Firefly.*
-
-</div>
-
-Tools like Firefly make it possible to translate ideas into visual experiences using natural language and generative models.
-
-As someone who enjoys both programming and design, I find this development particularly exciting.
-
-I have always believed that technology should expand what people can imagine and accomplish, rather than merely automate existing processes.
-
-And perhaps that is why the conversation around creativity and AI interests me so much.
-
-## The Little Things That Made the Invitation Special
-
-There were a few details in the confirmation email that I found quite thoughtful.
-
-Adobe had arranged shared transportation for participating students, complete with pickup and drop-off arrangements.
-
-We were asked to carry our laptops and chargers, bring a government-issued photo ID, and arrive in business casual attire.
-
-The event would also have professional photographers and videographers, and participants would receive a professional headshot afterwards.
-
-There was even a closing celebration planned on the courtyard lawn, with food, music, and opportunities to interact with other attendees.
-
-These little details made the entire experience feel considerably more personal than a conventional corporate event.
-
-And I must say, receiving an invitation directly from the Global Student Community team was rather encouraging.
+Perhaps the future belongs not only to those who master their disciplines, but also to those who can connect them.
 
 ## A Little Reflection
 
-I often think that students become so accustomed to measuring their progress through selections, rejections, grades, internships, and placement offers that they occasionally forget to appreciate the experiences along the way.
+We are often encouraged to define ourselves through degrees, qualifications and professional titles.
 
-I applied for the Adobe Student Insider programme hoping to become one of its 100 selected students.
+An engineer. A designer. An artist. An entrepreneur.
 
-I wasn't selected.
+But people are rarely that straightforward.
 
-But my application still managed to create an opportunity to connect with the organisation, visit its Noida headquarters, and become a part of an event bringing together students and people from Adobe.
+Someone can be an engineer and a poet. A designer and a social entrepreneur. A student and the founder of an organisation working towards social change.
 
-Nearly 19,000 applications. Just 100 places in the cohort. And somewhere in between, an unexpected invitation.
+I applied to Adobe hoping to become a Student Insider.
 
-I am genuinely grateful to Christina Peña, Avril Jacob, and the entire Adobe Global Student Community team for taking the time to consider my application and extending this invitation.
+I wasn't selected for the cohort, but being among the top 300 applicants and receiving an invitation to the Education Summit was an experience I will certainly cherish.
 
-It is encouraging to know that sharing your work, interests, and ideas can sometimes lead to opportunities you hadn't quite anticipated.
+I am grateful to Christina Peña, Avril Jacob and the Adobe Global Student Community team for making this possible.
 
-Perhaps that is the beauty of putting yourself out there.
+More than anything, this experience reminded me of something I have gradually come to believe.
 
-You never quite know who might read your application, what might catch their attention, or where a simple email might take you.
+Don't be in a hurry to fit yourself into a box.
 
-> Sometimes, an opportunity doesn't arrive in the form you expected. It simply finds another way to introduce itself.
+Explore. Build. Read. Write. Question things.
 
-And this time, it introduced itself with an email from Adobe.
+You never know which seemingly unrelated interest might become meaningful someday.
 
----
-
-*Written with gratitude for unexpected opportunities, the people who make them possible, and the little surprises that make the journey worthwhile.*
-
-**— The Witty Swan**
-
-
+And perhaps the most interesting thing about a person is not what they have chosen to become, but everything they have remained curious about along the way.
 
 ---
 
-*Photograph credits: Personal photograph by Dhawal Shukla; Adobe Newsroom; Glassdoor; India Today; Adobe Blog.*
+*Written with affection for curious minds, unconventional journeys, and the beautiful intersections of technology, creativity and human imagination.*
+
+**The Witty Swan**
+
+Photographs: Personal photograph; Adobe.
 
 © 2026 The Witty Swan
