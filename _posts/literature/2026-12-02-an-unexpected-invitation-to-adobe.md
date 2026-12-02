@@ -5,7 +5,7 @@ categories:
   - literature
 layout: post
 ---
-# An Invitation to Adobe and the People Who Think Differently
+## An Invitation to Adobe and the People Who Think Differently
 
 I have always been fascinated by people who refuse to be defined by a single discipline.
 
