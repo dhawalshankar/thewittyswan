@@ -61,11 +61,3 @@ Language exchange and learning platform featuring real‑time chat, reciprocal m
 - **Tech:** Node.js · Express.js · MongoDB · Clerk Auth · RBAC · Docker · REST APIs
 
 ---
-
-<h2 id="technical-skills">technical skills</h2>
-
-
----
-
-<h2 id="achievements">achievements & honors</h2>
-
