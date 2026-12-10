@@ -50,6 +50,17 @@ class PortfolioFallbackTests(unittest.TestCase):
             "application/json"
         )
 
+    def test_render_projects_markdown_accepts_string_achievements(self):
+        rendered = sync_resume.render_projects_markdown({
+            "achievements": [
+                "Winner, Hackathon",
+                {"title": "Certification", "description": "Completed", "year": "2026"}
+            ]
+        })
+
+        self.assertIn("- Winner, Hackathon", rendered)
+        self.assertIn("- **Certification:** Completed (2026)", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

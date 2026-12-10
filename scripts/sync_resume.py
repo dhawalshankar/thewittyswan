@@ -388,6 +388,10 @@ def render_projects_markdown(portfolio: dict) -> str:
     lines.append("")
 
     for ach in portfolio.get("achievements", []):
+        if isinstance(ach, str):
+            lines.append(f"- {ach}")
+            continue
+
         title = ach.get("title", "")
         desc = ach.get("description", "")
         year = ach.get("year", "")
