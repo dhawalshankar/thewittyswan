@@ -402,8 +402,7 @@ sequenceDiagram
         R->>S: SYN
         S-->>R: SYN + ACK
         R->>S: ACK
-        Note over R,S: Connection established<br/>
-        The port accepted the TCP connection
+        Note over R,S: Connection established<br/>Port accepted the TCP connection
     end
 
 
