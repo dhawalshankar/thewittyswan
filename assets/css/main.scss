@@ -292,6 +292,40 @@ pre code {
   color: inherit;
 }
 
+.post-content pre.copyable-code {
+  padding-top: 3rem;
+}
+
+.post-content .code-block-wrapper {
+  position: relative;
+}
+
+.post-content .code-copy-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.65rem;
+  background: var(--bg-card);
+  color: var(--text);
+  font: 500 0.75rem var(--font-mono);
+  cursor: pointer;
+}
+
+.post-content .code-copy-button:hover {
+  background: var(--bg-subtle);
+}
+
+.post-content .code-copy-button:focus-visible {
+  outline: 3px solid #7b8d68;
+  outline-offset: 2px;
+}
+
+.post-content .code-copy-button:disabled {
+  cursor: wait;
+}
+
 /* Post list */
 .post-list {
   list-style: none;
@@ -358,6 +392,32 @@ pre code {
 
 .post-content {
   margin-top: 1.5rem;
+}
+
+.post-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border-strong);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-content th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.post-content tbody tr:nth-child(even) {
+  background: rgba(46, 59, 46, 0.035);
 }
 
 .post-content .mermaid {
