@@ -1,10 +1,12 @@
 ---
-title: 'Ruby in NetSec: The "Web Dev Language" Hiding in Your Security Toolkit 💎'
+title: Ruby in NetSec!
 date: 2026-12-07 00:00:00 +05:30
 categories:
   - netsec
 layout: post
 ---
+### The "Web Dev Language" Hiding in Your Security Toolkit 💎
+
 Hello! I'm TheWittySwan, and this week I got curious about a question that sounds slightly strange:
 
 **Why is a language famous for Rails and web apps sitting underneath so many security tools?**
