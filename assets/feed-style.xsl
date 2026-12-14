@@ -2,20 +2,21 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:atom="http://www.w3.org/2005/Atom">
 <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 <xsl:template match="/rss/channel">
+<xsl:variable name="preview-title" select="concat(title, ' — Networks, security &amp; literature')"/>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="description" content="{description}"/>
   <link rel="canonical" href="{atom:link[@rel='self']/@href}"/>
-  <title><xsl:value-of select="title"/> — <xsl:value-of select="description"/></title>
+  <title><xsl:value-of select="$preview-title"/></title>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="{concat(title, ' — ', description)}"/>
+  <meta property="og:title" content="{$preview-title}"/>
   <meta property="og:description" content="{description}"/>
   <meta property="og:url" content="{atom:link[@rel='self']/@href}"/>
   <meta property="og:image" content="{image/url}"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="{concat(title, ' — ', description)}"/>
+  <meta name="twitter:title" content="{$preview-title}"/>
   <meta name="twitter:description" content="{description}"/>
   <meta name="twitter:image" content="{image/url}"/>
   <style>
