@@ -19,7 +19,7 @@
     <title>{{ post.title | xml_escape }}</title>
     <link>{{ site.url }}{{ post.url }}</link>
     <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
-    <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+    <pubDate>{{ post.date | date_to_ist_rfc822 }}</pubDate>
     <category>{{ post.categories | first }}</category>
     <description>{{ post.excerpt | strip_html | xml_escape }}</description>
   </item>
