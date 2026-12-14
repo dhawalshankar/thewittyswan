@@ -15,6 +15,8 @@ When people say "scripting for security", the usual answer is Python. And that's
 
 So I decided to explore it properly, with a small lab on my own machine.
 
+And here's a plot twist I'll explain in Section 3: the Jekyll site you're reading this on runs on Ruby too.
+
 ---
 
 ## Section 1: Ruby's Quiet Footprint in Security
@@ -58,7 +60,99 @@ flowchart LR
 
 ---
 
-## Section 3: The Rules of My Lab
+## Section 3: Plot Twist, This Site Runs on Ruby Too
+
+While writing this, I realised I'm standing on the very thing I'm writing about.
+
+This blog is built with **Jekyll**, and **Jekyll is written in Ruby**. So you don't have to look at Metasploit or WPScan to find Ruby in the wild. It's been quietly turning my Markdown into the page in front of you.
+
+Let me explain how that works, because it's a nice, safe way to understand Ruby, web security and static sites in one go.
+
+### What is a static site generator?
+
+A normal dynamic website builds each page on a server when you visit it, often with a database behind it.
+
+A **static site generator** does the work *ahead of time*. I write posts in Markdown, Jekyll combines them with layouts and settings, and it outputs plain HTML, CSS and JavaScript files. Those files are then hosted anywhere (for example, GitHub Pages).
+
+```mermaid
+flowchart LR
+    M["Markdown posts"] --> J["jekyll build<br/>(Ruby)"]
+    L["Layouts and Liquid templates"] --> J
+    C["_config.yml settings"] --> J
+    J --> S["_site folder<br/>plain HTML, CSS, JS"]
+    S --> H["Hosting<br/>e.g. GitHub Pages"]
+    H --> B["Your browser"]
+```
+
+### Where exactly is the Ruby?
+
+Everywhere in the build step:
+
+- **Jekyll itself** is a Ruby gem.
+- **Themes and plugins** are usually gems too.
+- **Bundler** reads a `Gemfile` and locks exact versions in `Gemfile.lock`.
+- **Liquid**, the template language Jekyll uses for layouts, is also a Ruby library.
+
+A minimal setup looks like this:
+
+```ruby
+# Gemfile
+source "https://rubygems.org"
+
+gem "jekyll"
+```
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+By default, `jekyll serve` previews the site on your own machine at `http://127.0.0.1:4000`. Notice the address: it's the same localhost rule from my lab. I'm testing on *my* machine first.
+
+### Why static sites are good for security
+
+A static site has **no database and no server-side code running when you visit**. That removes whole categories of problems:
+
+- no SQL injection against a database that isn't there
+- no login form to brute-force
+- no application server to patch on every request
+
+That's a real advantage. But "fewer risks" is not "zero risks", so here's the honest version:
+
+| What helps | What still needs care |
+|---|---|
+| No database or app server at request time | **Supply chain:** your gems, themes and plugins can have vulnerabilities |
+| Pages are just files, easy to cache and host | **Third-party scripts:** anything loaded from a CDN runs in your visitors' browsers |
+| Everything is in a Git repo, so changes are tracked | **Secrets:** if the repo is public, never commit keys or tokens |
+| Hosts like GitHub Pages limit which plugins they'll run (check their docs) | **Hosting settings:** make sure HTTPS is enforced |
+
+A small example of that last point: Jekyll turns Markdown into HTML, but it doesn't draw Mermaid diagrams by itself. The diagrams in this post are drawn in your browser by a JavaScript library. That's a third-party script, so it's worth loading a **pinned version** from a source you trust.
+
+```mermaid
+flowchart TD
+    R["Ruby"] --> G["RubyGems and Bundler"]
+    G --> J["Jekyll and plugins"]
+    J --> H["Static HTML"]
+    G -.->|supply chain risk| A["Check with bundler-audit"]
+    H -.->|third-party JS| P["Pin versions, review scripts"]
+```
+
+### Bonus Lab: audit your own site
+
+This is the same defensive habit as the other labs, pointed at a site *I own*:
+
+1. In your Jekyll project, run `bundle audit check --update` to look for gems with known vulnerabilities.
+2. Run `bundle outdated` to see which gems have newer versions.
+3. Run `bundle exec jekyll build`, then open the `_site` folder. You'll see only plain files, which is exactly why the attack surface is smaller.
+4. Search your repo for anything that looks like a key or token before you push.
+
+One small practical tip: Liquid, Jekyll's template language, treats certain curly-brace patterns as instructions. If you ever write *about* Liquid inside a post, you'll need to tell Jekyll to leave that text alone (look up the raw and endraw Liquid tags), or the page may break.
+
+Ruby is not only in the tools I'm studying. It's in the engine publishing my notes about them.
+
+---
+
+## Section 4: The Rules of My Lab
 
 Before writing any code, here are the boundaries I'm setting. This is the same lesson from my Wireshark experiment:
 
@@ -72,7 +166,7 @@ Unauthorized scanning or probing can be illegal and can get you banned from netw
 
 ---
 
-## Section 4: Lab 1, Which Ports Are Open on My Own Machine?
+## Section 5: Lab 1, Which Ports Are Open on My Own Machine?
 
 Ruby's `socket` library makes a basic TCP check very small. This script only checks `127.0.0.1`, the machine you're sitting at.
 
@@ -138,7 +232,7 @@ This is roughly what your capture will look like in Wireshark:
 
 ---
 
-## Section 5: Lab 2, Spotting Brute-Force Patterns in Logs
+## Section 6: Lab 2, Spotting Brute-Force Patterns in Logs
 
 Defense is mostly about **noticing**. Here's a small Ruby script that reads an SSH-style auth log and counts failed logins per IP address.
 
@@ -201,7 +295,7 @@ In real life you'd also reach for tools like fail2ban, rate limiting and key-bas
 
 ---
 
-## Section 6: Lab 3, Did This File Change?
+## Section 7: Lab 3, Did This File Change?
 
 Integrity checking is one of the simplest and most useful habits in security. Ruby's `digest` library handles it in a few lines:
 
@@ -221,7 +315,7 @@ Download something with a published checksum, run the script, and compare. If th
 
 ---
 
-## Section 7: Ruby for Defending Ruby (and Rails)
+## Section 8: Ruby for Defending Ruby (and Rails)
 
 Ruby isn't only used to *test* systems. It's also used to protect them.
 
@@ -241,7 +335,7 @@ Check each tool's documentation for current install steps and options, since the
 
 ---
 
-## Section 8: Where Ruby Struggles (Honestly)
+## Section 9: Where Ruby Struggles (Honestly)
 
 I don't want this to read like a fan letter, so here's the other side:
 
@@ -255,7 +349,7 @@ A good rule: choose the language for the job, not the identity.
 
 ---
 
-## Section 9: What I Learned
+## Section 10: What I Learned
 
 I started with:
 
@@ -270,6 +364,8 @@ Three small scripts taught me three real ideas:
 1. A **port check** showed me what a handshake and an open door look like.
 2. A **log parser** showed me that defense starts with noticing patterns.
 3. A **checksum** showed me how to verify instead of trust.
+
+And the Jekyll site added a fourth: **fewer moving parts means a smaller attack surface, but your dependencies are still part of it.**
 
 None of that required anything dangerous. And that's the part I want to remember: the best way to learn network security is to build small, safe labs where you can see every step.
 
@@ -290,6 +386,9 @@ flowchart TD
 - Ruby standard library docs for `socket`, `openssl`, `digest` and `net/http`
 - OWASP resources on secure coding and common web vulnerabilities
 - The `bundler-audit` project on GitHub
+- Jekyll documentation (installation, configuration and the build process)
+- GitHub Pages documentation on using Jekyll, including supported plugins
+- Bundler documentation on `Gemfile` and `Gemfile.lock`
 
 ---
 
