@@ -147,9 +147,11 @@ with `python -m pip install -r requirements.txt`.
 Pushing to `main` auto-deploys the Jekyll site via Vercel. The repository's
 `vercel.json` installs Ruby dependencies with `bundle install`, builds the
 site with `bundle exec jekyll build`, and publishes `_site`. It also redirects
-`/resume` and `/resume/` to the hosted resume PDF. The GCP VM is managed
-separately through the completed SSH/bash deployment workflow, with Caddy
-handling HTTPS and path routing for the terminal.
+`/github`, `/linkedin`, `/leetcode`, `/codeforces`, and `/brief` (with or
+without a trailing slash) to the corresponding profiles, and `/resume` to the
+hosted resume PDF. The GCP VM is managed separately through the completed
+SSH/bash deployment workflow, with Caddy handling HTTPS and path routing for
+the terminal.
 
 The `/admin/` workflow uses Decap CMS with GitHub-backed content updates.
 `admin/config.yml` defines the editable collections, media library, OAuth

@@ -6,6 +6,56 @@
   "outputDirectory": "_site",
   "redirects": [
     {
+      "source": "/github",
+      "destination": "https://github.com/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/github/",
+      "destination": "https://github.com/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://linkedin.com/in/dhawalshukl",
+      "permanent": true
+    },
+    {
+      "source": "/linkedin/",
+      "destination": "https://linkedin.com/in/dhawalshukl",
+      "permanent": true
+    },
+    {
+      "source": "/leetcode",
+      "destination": "https://leetcode.com/u/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/leetcode/",
+      "destination": "https://leetcode.com/u/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/codeforces",
+      "destination": "https://codeforces.com/profile/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/codeforces/",
+      "destination": "https://codeforces.com/profile/dhawalshankar",
+      "permanent": true
+    },
+    {
+      "source": "/brief",
+      "destination": "https://brief.thewittyswan.space",
+      "permanent": true
+    },
+    {
+      "source": "/brief/",
+      "destination": "https://brief.thewittyswan.space",
+      "permanent": true
+    },
+    {
       "source": "/resume",
       "destination": "https://drive.google.com/file/d/1zodZ1AqMNmWbzGSzmJerYLQGAHMEUwTa/view?usp=sharing",
       "permanent": false
