@@ -1,5 +1,5 @@
 ---
-title: I Stopped Asking "Which AI Tool?" and Started Asking "Who's Conducting?" 🦢🎼
+title: Who's Conducting Your AI?
 date: 2026-12-14 13:45:00 +05:30
 categories:
   - netsec
