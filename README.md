@@ -4,6 +4,8 @@ The witty swan carries knowledge forward — a personal site combining
 network security writing, literature, and a bit of playful engineering.
 Live at [thewittyswan.space](https://thewittyswan.space).
 
+[![CI](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml)
+
 Built by **Dhawal**.
 
 ## What this repository demonstrates
@@ -86,6 +88,15 @@ bundle exec jekyll serve
 
 Visit `http://127.0.0.1:4000`.
 
+## Checks
+
+Build the static site and run the resume-sync tests before submitting changes:
+
+```powershell
+bundle exec jekyll build
+python -m unittest discover -s tests -v
+```
+
 ## Vaani voice navigation
 
 The site connects to a Vaani WebRTC voice session through the Vercel function
@@ -133,9 +144,12 @@ with `python -m pip install -r requirements.txt`.
 
 ## Deployment
 
-Pushing to `main` auto-deploys the Jekyll site via Vercel. The GCP VM is
-managed separately through the completed SSH/bash deployment workflow, with
-Caddy handling HTTPS and path routing for the terminal.
+Pushing to `main` auto-deploys the Jekyll site via Vercel. The repository's
+`vercel.json` installs Ruby dependencies with `bundle install`, builds the
+site with `bundle exec jekyll build`, and publishes `_site`. It also redirects
+`/resume` and `/resume/` to the hosted resume PDF. The GCP VM is managed
+separately through the completed SSH/bash deployment workflow, with Caddy
+handling HTTPS and path routing for the terminal.
 
 The `/admin/` workflow uses Decap CMS with GitHub-backed content updates.
 `admin/config.yml` defines the editable collections, media library, OAuth
@@ -152,8 +166,17 @@ GitHub repository directly; it reads only the public generated feeds.
 | `posts.json` | Public feed consumed by the terminal |
 | `portfolio.json` | Structured profile, projects, skills, and resume metadata |
 | `scripts/sync_resume.py` | Automated sync script extracting Drive resume PDF text and updating the portfolio via Groq with Gemini fallback |
-| `.github/workflows/` | Monthly automated resume sync GitHub Action |
+| `.github/workflows/` | Pull-request CI and monthly automated resume sync |
 | `assets/css/main.scss` | Site-wide styling |
+
+## Project policies
+
+This repository is public for portfolio review, but it is not open source and
+does not grant a public reuse license. See [LICENSE](LICENSE) for the rights
+notice. Issues and pull requests are welcome; review the [contribution
+guide](CONTRIBUTING.md) before proposing code changes. Also see the
+[Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md),
+[Support](SUPPORT.md), and [Governance](GOVERNANCE.md).
 
 ## Security and operations
 
@@ -166,4 +189,4 @@ GitHub repository directly; it reads only the public generated feeds.
 
 ## License
 
-Personal project, all rights reserved.
+Personal project; all rights reserved. See [LICENSE](LICENSE).

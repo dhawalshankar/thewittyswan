@@ -1,3 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
 # Jekyll build output
 _site/
 .jekyll-cache/
@@ -50,3 +57,4 @@ coverage/
 
 # Optional local env variants
 .env.local
+# Never commit local Vercel secrets.

@@ -1,0 +1,22 @@
+name: Content correction
+description: Suggest a correction to a published page or article.
+title: "[Content]: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or article URL
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting source or context
+    validations:
+      required: false
