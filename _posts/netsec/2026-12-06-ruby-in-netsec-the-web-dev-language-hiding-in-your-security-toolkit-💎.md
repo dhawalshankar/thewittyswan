@@ -49,16 +49,16 @@ Here are some well-known projects built in Ruby:
 
 | Project | What it is | How a defender thinks about it |
 |---|---|---|
-| **Metasploit Framework** | Penetration testing framework (ported from Perl to Ruby in 2006) | Used by authorized testers to validate whether weaknesses are real |
-| **BeEF** | Browser exploitation framework for assessing client-side security | Shows why browser hardening and XSS prevention matter |
-| **WPScan** | Black-box WordPress vulnerability scanner | A reminder to patch plugins and themes |
-| **Brakeman** | Static analysis scanner for Ruby on Rails apps | Catches risky code *before* deployment |
-| **PacketFu** | Mid-level packet manipulation library | Helps you understand packet structure from code |
+| **[Metasploit Framework](https://www.metasploit.com/)** | Penetration testing framework (ported from Perl to Ruby in 2006) | Used by authorized testers to validate whether weaknesses are real |
+| **[BeEF](https://beefproject.com/)** | Browser exploitation framework for assessing client-side security | Shows why browser hardening and XSS prevention matter |
+| **[WPScan](https://wpscan.com/)** | Black-box WordPress vulnerability scanner | A reminder to patch plugins and themes |
+| **[Brakeman](https://brakemanscanner.org/)** | Static analysis scanner for Ruby on Rails apps | Catches risky code *before* deployment |
+| **[PacketFu](https://github.com/packetfu/packetfu)** | Mid-level packet manipulation library | Helps you understand packet structure from code |
 
 
 
 
-A few of these (Metasploit, BeEF) are **dual-use**: they help professionals test systems they're authorized to test, and they can obviously be misused. I'll talk about them as part of the ecosystem, but this blog won't walk through attacking anything.
+A few of these (Metasploit, BeEF) are **[dual-use](https://en.wikipedia.org/wiki/Dual-use_technology)**: they help professionals test systems they're authorized to test, and they can obviously be misused. I'll talk about them as part of the ecosystem, but this blog won't walk through attacking anything.
 
 
 
@@ -87,10 +87,10 @@ A few reasons Ruby keeps appearing in this space:
 
 
 
-1. **Readable code.** Security scripts are often quick, throwaway and need to be understood weeks later.
-2. **A great REPL.** `irb` lets you poke at objects, responses and data interactively.
-3. **RubyGems.** Most things you need are one `gem install` away.
-4. **Metaprogramming and DSLs.** Frameworks can offer clean, declarative ways to describe tests and modules.
+1. **[Readable code](https://en.wikipedia.org/wiki/Source_code).** Security scripts are often quick, throwaway and need to be understood weeks later.
+2. **A great [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop).** `irb` lets you poke at objects, responses and data interactively.
+3. **[RubyGems](https://rubygems.org/).** Most things you need are one `gem install` away.
+4. **[Metaprogramming](https://en.wikipedia.org/wiki/Metaprogramming) and [DSLs](https://en.wikipedia.org/wiki/Domain-specific_language).** Frameworks can offer clean, declarative ways to describe tests and modules.
 5. **Solid standard library for networking and crypto.** `socket`, `net/http`, `openssl` and `digest` ship with Ruby, and the OpenSSL bindings expose a large part of the underlying API.
 
 
@@ -122,7 +122,7 @@ While writing this, I realised I'm standing on the very thing I'm writing about.
 
 
 
-This blog is built with **Jekyll**, and **Jekyll is written in Ruby**. So you don't have to look at Metasploit or WPScan to find Ruby in the wild. It's been quietly turning my Markdown into the page in front of you.
+This blog is built with **[Jekyll](https://jekyllrb.com/)**, and **Jekyll is written in Ruby**. So you don't have to look at Metasploit or WPScan to find Ruby in the wild. It's been quietly turning my Markdown into the page in front of you.
 
 
 
@@ -142,7 +142,7 @@ A normal dynamic website builds each page on a server when you visit it, often w
 
 
 
-A **static site generator** does the work *ahead of time*. I write posts in Markdown, Jekyll combines them with layouts and settings, and it outputs plain HTML, CSS and JavaScript files. Those files are then hosted anywhere (for example, GitHub Pages).
+A **[static site generator](https://en.wikipedia.org/wiki/Static_site_generator)** does the work *ahead of time*. I write posts in Markdown, Jekyll combines them with layouts and settings, and it outputs plain HTML, CSS and JavaScript files. Those files are then hosted anywhere (for example, GitHub Pages).
 
 
 
@@ -172,8 +172,8 @@ Everywhere in the build step:
 
 - **Jekyll itself** is a Ruby gem.
 - **Themes and plugins** are usually gems too.
-- **Bundler** reads a `Gemfile` and locks exact versions in `Gemfile.lock`.
-- **Liquid**, the template language Jekyll uses for layouts, is also a Ruby library.
+- **[Bundler](https://bundler.io/)** reads a `Gemfile` and locks exact versions in `Gemfile.lock`.
+- **[Liquid](https://shopify.github.io/liquid/)**, the template language Jekyll uses for layouts, is also a Ruby library.
 
 
 
@@ -233,15 +233,15 @@ That's a real advantage. But "fewer risks" is not "zero risks", so here's the ho
 
 | What helps | What still needs care |
 |---|---|
-| No database or app server at request time | **Supply chain:** your gems, themes and plugins can have vulnerabilities |
-| Pages are just files, easy to cache and host | **Third-party scripts:** anything loaded from a CDN runs in your visitors' browsers |
-| Everything is in a Git repo, so changes are tracked | **Secrets:** if the repo is public, never commit keys or tokens |
+| No database or app server at request time | **[Supply chain risk](https://en.wikipedia.org/wiki/Supply_chain_attack):** your gems, themes and plugins can have vulnerabilities |
+| Pages are just files, easy to cache and host | **[Third-party scripts](https://en.wikipedia.org/wiki/Third-party_script):** anything loaded from a CDN runs in your visitors' browsers |
+| Everything is in a Git repo, so changes are tracked | **[Secrets](https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password):** if the repo is public, never commit keys or tokens |
 | Hosts like GitHub Pages limit which plugins they'll run (check their docs) | **Hosting settings:** make sure HTTPS is enforced |
 
 
 
 
-A small example of that last point: Jekyll turns Markdown into HTML, but it doesn't draw Mermaid diagrams by itself. The diagrams in this post are drawn in your browser by a JavaScript library. That's a third-party script, so it's worth loading a **pinned version** from a source you trust.
+A small example of that last point: Jekyll turns Markdown into HTML, but it doesn't draw Mermaid diagrams by itself. The diagrams in this post are drawn in your browser by a JavaScript library. That's a third-party script, so it's worth loading a **[pinned version](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json)** from a source you trust.
 
 
 
@@ -268,8 +268,8 @@ This is the same defensive habit as the other labs, pointed at a site *I own*:
 
 
 
-1. In your Jekyll project, run `bundle audit check --update` to look for gems with known vulnerabilities.
-2. Run `bundle outdated` to see which gems have newer versions.
+1. In your Jekyll project, run [`bundle audit check --update`](https://github.com/rubysec/bundler-audit) to look for gems with known vulnerabilities.
+2. Run [`bundle outdated`](https://bundler.io/man/bundle-outdated.1.html) to see which gems have newer versions.
 3. Run `bundle exec jekyll build`, then open the `_site` folder. You'll see only plain files, which is exactly why the attack surface is smaller.
 4. Search your repo for anything that looks like a key or token before you push.
 
@@ -306,7 +306,7 @@ Before writing any code, here are the boundaries I'm setting. This is the same l
 
 
 
-- I only test **my own machine** (`127.0.0.1`) or devices I own.
+- I only test **my own machine** ([`127.0.0.1`](https://en.wikipedia.org/wiki/Localhost)) or devices I own.
 - I use **sample data** for log analysis.
 - I never point anything at systems I don't have written permission to test.
 
@@ -328,7 +328,7 @@ Unauthorized scanning or probing can be illegal and can get you banned from netw
 
 
 
-Ruby's `socket` library makes a basic TCP check very small. This script only checks `127.0.0.1`, the machine you're sitting at.
+Ruby's `socket` library makes a basic TCP check very small. This script only checks [`127.0.0.1`](https://en.wikipedia.org/wiki/Localhost), the machine you're sitting at.
 
 
 
@@ -631,8 +631,8 @@ Ruby isn't only used to *test* systems. It's also used to protect them.
 
 
 
-- **Brakeman** statically analyzes a Rails app's code to find security issues at any stage of development. Typically you install it with `gem install brakeman` and run `brakeman` from the app's root.
-- **bundler-audit** checks your `Gemfile.lock` for gems with known vulnerabilities. Typically `gem install bundler-audit`, then `bundle audit check --update`.
+- **[Brakeman](https://brakemanscanner.org/)** statically analyzes a Rails app's code to find security issues at any stage of development. Typically you install it with `gem install brakeman` and run `brakeman` from the app's root.
+- **bundler-audit** checks your `Gemfile.lock` for gems with known vulnerabilities. Typically `gem install bundler-audit`, then [`bundle audit check --update`](https://github.com/rubysec/bundler-audit).
 
 
 
@@ -720,7 +720,7 @@ Three small scripts taught me three real ideas:
 
 1. A **port check** showed me what a handshake and an open door look like.
 2. A **log parser** showed me that defense starts with noticing patterns.
-3. A **checksum** showed me how to verify instead of trust.
+3. A **[checksum](https://en.wikipedia.org/wiki/Checksum)** showed me how to verify instead of trust.
 
 
 
@@ -753,20 +753,15 @@ flowchart TD
 
 ## Further Reading
 
-
-
-
-- Metasploit Framework and BeEF documentation (for authorized testing and learning how defenses should respond)
-- WPScan and Brakeman project pages
-- Ruby standard library docs for `socket`, `openssl`, `digest` and `net/http`
-- OWASP resources on secure coding and common web vulnerabilities
-- The `bundler-audit` project on GitHub
-- Jekyll documentation (installation, configuration and the build process)
-- GitHub Pages documentation on using Jekyll, including supported plugins
-- Bundler documentation on `Gemfile` and `Gemfile.lock`
-
-
-
+- [Metasploit Framework](https://docs.metasploit.com/) and [BeEF documentation](https://github.com/beefproject/beef/wiki) — for authorized testing and understanding defensive controls.
+- [WPScan](https://wpscan.com/), [Brakeman](https://brakemanscanner.org/) and [PacketFu](https://github.com/packetfu/packetfu) project pages.
+- [Ruby documentation](https://www.ruby-lang.org/en/documentation/) and [standard library reference](https://docs.ruby-lang.org/en/master/).
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) for secure coding and common web vulnerabilities.
+- [bundler-audit](https://github.com/rubysec/bundler-audit) for checking vulnerable Ruby dependencies.
+- [Jekyll documentation](https://jekyllrb.com/docs/), [GitHub Pages documentation](https://docs.github.com/en/pages) and [Bundler documentation](https://bundler.io/docs.html).
+- [RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293.html) — the current TCP specification, including connection establishment and termination.
+- [Mermaid sequence diagram syntax](https://mermaid.js.org/syntax/sequenceDiagram.html) — including supported line breaks in notes and messages.
+- [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
 
 ---
 
