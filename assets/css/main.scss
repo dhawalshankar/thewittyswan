@@ -360,6 +360,16 @@ pre code {
   margin-top: 1.5rem;
 }
 
+.post-content .mermaid {
+  overflow-x: auto;
+  text-align: center;
+}
+
+.post-content .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Blockquote */
 blockquote {
   margin: 1.75rem 0;

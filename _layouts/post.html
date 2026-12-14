@@ -8,3 +8,6 @@ layout: default
     {{ content }}
   </div>
 </article>
+{% if content contains 'language-mermaid' %}
+<script type="module" src="{{ '/assets/js/mermaid.js' | relative_url }}"></script>
+{% endif %}
