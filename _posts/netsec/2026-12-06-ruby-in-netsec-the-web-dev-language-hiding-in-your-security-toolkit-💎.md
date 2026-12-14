@@ -23,7 +23,7 @@ So I decided to explore it properly, with a small lab on my own machine.
 And here's a plot twist I'll explain in Section 3: the Jekyll site you're reading this on runs on Ruby too.
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Ruby_logo.svg/512px-Ruby_logo.svg.png" alt="Ruby language red gemstone logo" width="112">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzf5JrX942-7LHTrIr0dh26jgVWNDdZCdoIDdTP94zlQ&s=10" alt="Ruby language red gemstone logo" width="112">
   <br>
   <sub>A language with a gemstone for a logo — and a surprisingly practical place in a security toolkit.</sub>
 </p>
