@@ -34,8 +34,8 @@ Yet without the conductor:
 A conductor **coordinates specialists toward one outcome**.
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Maazel_08.jpg/640px-Maazel_08.jpg" alt="A conductor leading an orchestra" width="480"><br>
-  <sub>A conductor coordinating an orchestra. Photo: Wikimedia Commons (check the file page for licence and credit).</sub>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQRhXO7BOIYL89QLVu70Lnz36d1Ybe6i8yU2L-Dkc4_A&s=10" alt="A conductor leading an orchestra" width="480"><br>
+  <sub>A conductor coordinating an orchestra. Photo: KraftGeek (check the file page for licence and credit).</sub>
 </p>
 
 Software has the same role:
