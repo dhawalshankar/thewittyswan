@@ -17,7 +17,7 @@ Besides, it was Sunday. One could perhaps afford a little indulgence.
 
 ## A Sunday Appointment with Books
 
-I was particularly looking forward to visiting **Book Club Kanpur** that afternoon.
+I was particularly looking forward to visiting [**Book Club Kanpur**](https://bookclubkanpur.com) that afternoon.
 
 The plan was simple: a silent reading session with fellow members, each occupied with their own little literary world, yet sharing the same room and the same affection for books.
 
