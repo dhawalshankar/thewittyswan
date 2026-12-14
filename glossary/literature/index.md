@@ -6,6 +6,10 @@ permalink: /glossary/literature/
 
 # literature glossary
 
+**Algorithmic feed** — a stream of posts or recommendations selected and
+ordered by software based on signals such as a user's activity and predicted
+interests.
+
 **Vahana** — Sanskrit for a deity's divine vehicle or mount; each god and
 goddess is traditionally carried by one.
 
@@ -14,6 +18,23 @@ goddess of knowledge and the written word.
 
 **Etymology** — the study of where a word comes from, and how its meaning
 has traveled to reach us.
+
+**Book of the Month (BOTM)** — a book selected by a reading group for members
+to read and discuss during a particular month.
+
+**Echo chamber** — an environment where a person mainly encounters opinions
+that reinforce what they already believe, making other perspectives less
+visible.
+
+**Hyperreality** — an idea associated with philosopher Jean Baudrillard: a
+condition in which media and representations can feel more real or influential
+than the reality they represent.
+
+**Interdisciplinarity** — bringing methods, knowledge, or perspectives from
+different fields together to understand or work on a subject.
+
+**Word salad** — a jumble of words or phrases that may sound meaningful but
+does not communicate a clear, coherent point.
 
 ---
 

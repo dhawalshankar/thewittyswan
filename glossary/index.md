@@ -6,7 +6,8 @@ permalink: /glossary/
 
 # glossary
 
-A small dictionary for the two worlds this site lives in.
+A growing plain-language dictionary for the ideas and terms explored on this
+site, from network security to literature and digital culture.
 
 <div class="fork">
   <a class="fork-choice" href="/glossary/netsec/">netsec terms</a>
