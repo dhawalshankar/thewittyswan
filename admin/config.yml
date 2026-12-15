@@ -7,8 +7,6 @@ backend:
   branch: main
   base_url: https://thewittyswan-oauth.vercel.app
 
-publish_mode: editorial_workflow
-
 local_backend: true
 
 media_library:
