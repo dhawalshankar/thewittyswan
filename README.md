@@ -1,90 +1,147 @@
 # thewittyswan
 
-The witty swan carries knowledge forward — a personal site combining
-network security writing, literature, and a bit of playful engineering.
-Live at [thewittyswan.space](https://thewittyswan.space).
+A personal website for network security, literature, and writing. Built with
+Jekyll, managed through Decap CMS, and deployed to
+[thewittyswan.space](https://thewittyswan.space).
 
 [![CI](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml)
 
-Built by **Dhawal**.
-
-## What this repository demonstrates
-
-This is a deliberately low-complexity publishing platform with a clear
-content pipeline: write Markdown, manage it through Decap CMS, generate a
-static site with Jekyll, and deploy immutable output through Vercel. The
-portfolio is complemented by the independent Go terminal repository, which
-consumes this site's public `posts.json` and `portfolio.json` feeds.
-
-![A laptop and workspace for writing and building software](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80)
+![A workspace for writing and building software](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80)
 
 *Illustrative workspace photo via [Unsplash](https://unsplash.com/license).*
 
-## Why this stack
+## How the site works
 
-I'm a backend person at heart. Databases, APIs, servers — that's where
-my head naturally goes. Frontend work, especially the modern
-React/Next.js/Tailwind kind, has never been where I want to spend my
-time — not because I dislike design, but because designing *in code*
-feels heavy to me. I actually enjoy design a lot, just visually — Canva,
-Figma, moving things around and seeing them change instantly. Writing
-`className="flex items-center justify-between px-4"` to get the same
-result has never felt like the same activity to me.
+The site is static at runtime: Jekyll turns Markdown and templates into files,
+and Vercel serves those files. There is no application database to operate.
 
-So this site is built the way it is on purpose: Jekyll, plain
-Markdown, one CSS file, no build tooling to fight with, no component
-tree to maintain. I write in Markdown the way I'd write a note, and the
-design work — once done — stays done. No repeated frontend decisions
-per post, no framework churn to keep up with. Boring, on purpose, and
-genuinely comfortable to maintain for someone who'd rather be thinking
-about the backend of things.
-
-## Stack
-
-- **Jekyll** — static site generator, Markdown-based, no server or
-  database at runtime
-- **Decap CMS** — browser-based admin panel at `/admin`, writes directly
-  to this GitHub repo
-- **Cloudinary** — image hosting for blog post images
-- **Vercel** — hosting, auto-deploys on push to `main`
-- **daresaydigital/decap-cms-oauth** — separate small Vercel project
-  handling GitHub OAuth for the admin panel
-
-This is one of two repos. The other, `thewittyswan-terminal`, is a
-Go-based interactive terminal at `/terminal`, self-hosted separately on a
-GCP e2-micro VM. The two are independent — this site works standalone even if
-the terminal is down.
-
-## Content architecture
-
-![Library shelves representing the reading side of the site](https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80)
-
-*Illustrative library photo via [Unsplash](https://unsplash.com/license).*
+| Component | Responsibility |
+| --- | --- |
+| Decap CMS | Browser-based editor at `/admin/`; saves content to this GitHub repository |
+| GitHub | Stores posts, pages, site code, and Actions workflows |
+| Jekyll | Builds the static HTML, feeds, sitemap, and other site files |
+| Vercel | Builds and deploys the site when `main` changes |
+| Cloudinary | Stores images uploaded through the CMS |
+| GitHub Actions | Runs CI, monthly resume sync, and scheduled post publishing |
 
 ```mermaid
 flowchart LR
-    Author --> Decap["Decap CMS at /admin"]
-    Decap -->|Markdown commit to main| GitHub["GitHub repository"]
-    Decap -->|OAuth login| OAuth["Decap OAuth service"]
-    Decap -->|Upload post images| Cloudinary
+    Editor --> Decap["Decap CMS"]
+    Decap -->|"Save content to main"| GitHub["GitHub repository"]
+    Decap -->|"Upload images"| Cloudinary
+    Decap -. "GitHub sign-in via configured OAuth endpoint" .-> OAuth["OAuth service"]
 
-    GitHub -->|Push to main| Jekyll["Jekyll build"]
-    Clock["GitHub Actions schedule"] -->|Every 15 minutes| Scheduler["Scheduled Publishing Action"]
-    GitHub -->|Read post dates| Scheduler
-    Scheduler -->|Newly due post| Hook["Vercel Deployment Hook"]
-    Hook --> Jekyll
-
-    Jekyll -->|Static site| Vercel["Vercel production site"]
+    GitHub -->|"Push to main"| Vercel["Vercel"]
+    Vercel -->|"Build command"| Jekyll["Jekyll build"]
+    Jekyll --> Site["Static website"]
     Jekyll --> Feeds["posts.json and portfolio.json"]
-    Feeds -->|Public HTTP feeds| Terminal["Go terminal"]
-    Terminal --> VM["Separate GCP VM"]
+    Feeds -->|"Public feeds"| Terminal["Separate terminal project"]
+
+    Clock["GitHub schedule"] -->|"Every 15 minutes"| Action["Scheduled Publishing Action"]
+    GitHub -->|"Read post dates"| Action
+    Action -->|"Due post found"| Hook["Vercel Deployment Hook"]
+    Hook --> Vercel
 ```
 
-The generated JSON feeds are an explicit integration boundary rather than a
-shared database. This keeps the portfolio deployable as a static site while
-allowing the terminal to provide a dynamic reading and profile experience.
+The Decap CMS is the editor. Its GitHub backend uses the configured OAuth
+endpoint for sign-in; that endpoint handles authentication, not content
+management or site generation. Posts themselves are committed to this
+repository.
 
-## Local setup
+The separate Go terminal project consumes the site's public JSON feeds. It is
+deployed separately; the website does not depend on the terminal being online.
+
+![Bookshelves representing the site's literature collection](https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80)
+
+*Illustrative library photo via [Unsplash](https://unsplash.com/license).*
+
+## Content
+
+- `_posts/netsec/` and `_posts/literature/` contain blog posts. Both
+  collections are editable in Decap and use the post's existing `date` field
+  as its publication time.
+- `home/`, `about/`, `projects/`, `glossary/`, and `recommends/` contain site
+  pages. Most are editable in Decap.
+- `index.md` is the landing page and is intentionally not editable through
+  Decap.
+- `posts.json` and `portfolio.json` are generated public feeds. The terminal
+  project reads them over HTTP.
+
+The permalink format is `/:categories/:title/`. Scheduling a post does not
+change its URL.
+
+## Scheduled publishing
+
+Scheduled posts use Jekyll's normal future-date behavior and a GitHub Action
+that requests a fresh Vercel build after the date becomes due. No database or
+separate scheduling service is used.
+
+```mermaid
+flowchart TD
+    Save["Save post in Decap"] --> Main["Commit to main"]
+    Main --> Build["Vercel builds with Jekyll"]
+    Build --> Check{"Is the post date in the future?"}
+    Check -->|"Yes"| Hidden["Not included in the deployed site"]
+    Check -->|"No"| Visible["Included in the deployed site"]
+
+    Timer["GitHub Action checks every 15 minutes"] --> Due{"Newly due post found?"}
+    Main -->|"Workflow checks committed posts"| Due
+    Due -->|"No"| Wait["Wait for the next check"]
+    Due -->|"Yes"| Hook["Call Vercel Deployment Hook"]
+    Hook --> Rebuild["Vercel rebuilds main"]
+    Rebuild --> Visible
+```
+
+### Schedule a post
+
+1. In `/admin/`, create or edit a post in **Netsec** or **Literature**.
+2. Set **Publish Date** to the intended date and time in Asia/Kolkata
+   (UTC+05:30). Decap's datetime picker follows the browser's local timezone;
+   use a browser set to Asia/Kolkata when entering the time.
+3. Save. Decap commits directly to `main`, and Vercel starts its usual build.
+   Jekyll leaves the post out of that build while its date is in the future.
+4. If you want to double-check the time, open the saved Markdown file in
+   GitHub and confirm its `date` has the `+05:30` offset.
+
+Save the post to `main` before its scheduled time. The GitHub Action can only
+find posts already present on that branch. When due, the action requests
+another Vercel build; GitHub's scheduled runs may be delayed, so the post may
+appear a little after the selected time.
+
+### Draft behavior
+
+The current CMS saves directly to `main`; it does not provide a separate
+unpublished draft or review step. A post saved with a current or past date can
+appear on the next deployment. To keep a post hidden while preparing it,
+assign it a future publication date.
+
+Jekyll also excludes posts with `draft: true` or `published: false` in their
+front matter, but these are not fields in the Decap post forms. Do not treat
+them as a CMS draft feature.
+
+### Required Vercel and GitHub configuration
+
+The scheduled workflow needs a Vercel Deployment Hook:
+
+1. In the Vercel website project, create a Deployment Hook for the production
+   environment and the `main` branch.
+2. In GitHub, open **Settings → Secrets and variables → Actions** and add a
+   repository secret named `VERCEL_DEPLOY_HOOK` with the hook URL.
+3. Keep the URL in the secret; do not commit it to the repository.
+
+Actions are already enabled for CI and resume sync. Scheduled publishing is a
+separate workflow at `.github/workflows/scheduled-publishing.yml`; it does not
+change the resume workflow.
+
+To test it manually, open **Actions → Scheduled Publishing → Run workflow**.
+The `dry_run` input defaults to `true` and reports due posts without deploying.
+Set it to `false` only when you want the manual run to request a Vercel
+deployment. Normal scheduled runs request a deployment when they find a newly
+due post.
+
+## Local development
+
+Install Ruby and Bundler, then run:
 
 ```powershell
 git clone https://github.com/DhawalShankar/thewittyswan.git
@@ -93,209 +150,96 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Visit `http://127.0.0.1:4000`.
+Open `http://127.0.0.1:4000`. Jekyll rebuilds the site as local files change.
 
-## Checks
+To use the Decap panel locally, run this in another terminal:
 
-Build the static site and run the resume-sync tests before submitting changes:
-
-```powershell
-bundle exec jekyll build
-python -m unittest discover -s tests -v
-```
-
-## Vaani voice navigation
-
-The site connects to a Vaani WebRTC voice session through the Vercel function
-at `/api/vaani/session`. Add `VAANI_API_KEY` and `VAANI_AGENT_ID` as Vercel
-environment variables (and to `.env` when using `vercel dev`). The API key is
-used only by the server function and is never sent to the browser. The agent
-should support LiveKit transcription events so spoken navigation responses
-such as “Opening projects now” can trigger the matching site link.
-
-The assistant's one-message form sends through EmailJS. Add these Vercel
-environment variables: `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, and
-`EMAILJS_PUBLIC_KEY`. The config function exposes these public EmailJS values
-to the widget; do not put an EmailJS private key or SMTP password in the site.
-Set the template recipient to `dhawalmannu@gmail.com`, From Name to `{{name}}`,
-and the body to `{{message}}`.
-
-For the admin panel locally, also run (in a separate terminal):
 ```powershell
 npx decap-server
 ```
-Then visit `http://127.0.0.1:4000/admin/` — this uses Decap's local
-backend mode, no OAuth needed for local testing.
 
-## Structure
+Then open `http://127.0.0.1:4000/admin/`. The local backend avoids GitHub
+OAuth while developing.
 
-- `_posts/netsec/`, `_posts/literature/` — blog posts, edited via `/admin`
-  or directly as Markdown
-- `home/`, `about/` (→ `/now/`), `projects/`, `glossary/`, `recommends/`
-  — structural pages, editable via `/admin`
-- `index.md` — the landing fork ("I'm a developer" / "I'm a homo sapien"),
-  intentionally **not** editable via the CMS
-- `posts.json` — auto-generated feed of all posts, consumed by the
-  terminal repo for its `ls`/`cat`/`grep` commands
-- `assets/css/main.scss` — all site styling, single file
-- `admin/config.yml` — Decap CMS configuration
+## Checks
 
-## Resume sync
+Build the site and run the test suite:
 
-The monthly GitHub Action downloads the resume PDF, extracts its text, and
-uses Groq to update `portfolio.json` and `projects/index.md`, falling back to
-Gemini if Groq fails. Add repository Actions secrets named `GROQ_API_KEY` and
-`GEMINI_API_KEY`; locally, the script can read either key from an ignored
-`.env` file. At least one key is required. Install its Python dependencies
-with `python -m pip install -r requirements.txt`.
+```powershell
+bundle exec jekyll build
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+The tests cover resume synchronization and scheduled-post selection. The
+scheduled-publishing tests also build the site with temporary future-post and
+draft fixtures to verify that neither is emitted. CI runs the Jekyll build and
+Python tests on pushes to `main` and pull requests.
+
+## Other integrations
+
+### Voice assistant and messages
+
+The site includes a Vaani voice widget for two-way conversation with an
+on-screen transcript. It can also show a short form for visitors to send
+Dhawal a message. It is a conversation feature, not a site-navigation control.
+
+Configure these Vercel environment variables for the voice conversation:
+
+- `AGENT_KEY` and `AGENT_ID` (or `VAANI_API_KEY` and `VAANI_AGENT_ID`)
+
+Configure these variables for the message form:
+
+- `EMAILJS_SERVICE_ID`
+- `EMAILJS_TEMPLATE_ID`
+- `EMAILJS_PUBLIC_KEY`
+
+The browser receives only the EmailJS public configuration. Do not place an
+EmailJS private key or SMTP password in the site.
+
+### Resume synchronization
+
+The monthly `Monthly Portfolio Sync` workflow extracts text from the hosted
+resume PDF and updates `portfolio.json` and `projects/index.md`. It uses Groq
+and falls back to Gemini. Add `GROQ_API_KEY` and/or `GEMINI_API_KEY` as GitHub
+Actions secrets; at least one is required. For local runs, the script can read
+keys from an ignored `.env` file. Install Python dependencies with
+`python -m pip install -r requirements.txt`.
 
 ## Deployment
 
-Pushing to `main` auto-deploys the Jekyll site via Vercel. The repository's
-`vercel.json` installs Ruby dependencies with `bundle install`, builds the
-site with `bundle exec jekyll build`, and publishes `_site`. It also redirects
-`/github`, `/linkedin`, `/leetcode`, `/codeforces`, and `/brief` (with or
-without a trailing slash) to the corresponding profiles, and `/resume` to the
-hosted resume PDF. The GCP VM is managed separately through the completed
-SSH/bash deployment workflow, with Caddy handling HTTPS and path routing for
-the terminal.
+Vercel deploys the site when `main` changes. Its configuration in
+`vercel.json` runs `bundle install`, builds with `bundle exec jekyll build`,
+and publishes `_site`. The Vercel config also defines redirects for profile,
+brief, and resume URLs.
 
-### Scheduled posts
-
-Scheduled publishing reuses the existing `date` field in both the Netsec and
-Literature Decap collections. No separate queue, database, or scheduling
-service is involved.
-
-#### What happens when a post is scheduled
-
-```mermaid
-flowchart TD
-    Save["Save post in Decap"] --> Commit["Commit Markdown to main"]
-    Commit --> Build["Vercel runs Jekyll build"]
-    Build --> DateCheck{"Is the post date in the future?"}
-    DateCheck -->|Yes| Hidden["Post is omitted from _site"]
-    DateCheck -->|No| Included["Post is included in the site"]
-
-    Main["Posts committed to main"] --> DueCheck{"Newly due post found?"}
-    Timer["GitHub Action runs every 15 minutes"] --> DueCheck
-    DueCheck -->|No| Wait["Wait for the next scheduled check"]
-    DueCheck -->|Yes| Hook["Call Vercel Deployment Hook"]
-    Hook --> Rebuild["Vercel rebuilds main"]
-    Rebuild --> Included
-```
-
-Decap saves directly to `main`; it does not open a review pull request. Each
-save triggers the normal Vercel deployment. Jekyll's `future: false` setting
-keeps future-dated posts out of the generated site, including its feeds and
-post listings. When the scheduled time passes, the GitHub Action asks Vercel
-to run another normal production build, which includes the now-due post.
-The action does not change the Markdown file or create a commit.
-
-#### Choosing the publication time
-
-1. In `/admin/`, open the Netsec or Literature collection and create or edit a
-   post.
-2. Set **Publish Date** to the intended date and time in Asia/Kolkata
-   (UTC+05:30). Decap's datetime picker uses the browser's local timezone, so
-   set the browser to Asia/Kolkata when scheduling.
-3. Save the post. Decap commits it to `main`; Vercel's build keeps it hidden
-   while its date is in the future.
-4. If you are unsure which timezone the browser used, inspect the committed
-   post's `date` in GitHub and confirm the `+05:30` offset. A current or past
-   date is publishable on the next build.
-
-The post must be saved to `main` before its scheduled time so the scheduled
-workflow can find it. The site uses the existing category/title permalink
-pattern, so scheduling a post does not require changing its URL.
-
-#### Drafts versus scheduled posts
-
-The current Decap setup saves directly to `main` and does not have a separate
-unpublished draft or review step. Treat a future **Publish Date** as the
-unpublished state for a post you are preparing: Jekyll will not include it
-until that date is due. A post saved with a current or past date can appear in
-the next Vercel deployment.
-
-Jekyll also excludes posts marked `draft: true` or `published: false` in
-front matter, but these flags are not editable fields in the current Decap
-post forms. Do not rely on them as a CMS draft workflow. If a post needs to
-remain unpublished, give it a future date.
-
-#### Enabling and operating the scheduled workflow
-
-The GitHub Action checks every 15 minutes and compares post dates with the
-previous successful scheduled check. GitHub may start scheduled runs late, so
-publication can happen after the selected time. The post stays hidden until
-the deployment completes; no action is needed while waiting for the next run.
-
-To connect GitHub Actions to the existing Vercel project:
-
-1. In Vercel, create a **Deployment Hook** for the production project and the
-   `main` branch.
-2. In GitHub, open **Settings → Secrets and variables → Actions** and add a
-   repository secret named `VERCEL_DEPLOY_HOOK` containing the hook URL.
-3. Keep the hook URL in the secret; do not commit it to this repository.
-
-Actions are already used for CI and resume sync. This feature adds a separate
-workflow, `.github/workflows/scheduled-publishing.yml`; it does not change the
-resume-sync workflow or require a new service.
-
-To inspect the workflow manually, open **Actions → Scheduled Publishing →
-Run workflow**. The `dry_run` input defaults to `true`, which only lists due
-posts. Set it to `false` only when you want that manual run to request a Vercel
-deployment. Normal scheduled runs request a deployment automatically when a
-new post becomes due.
-
-#### Troubleshooting
-
-- **A future post is visible:** confirm its front-matter date is in the future,
-  includes the `+05:30` offset, and the latest Vercel deployment completed.
-- **A due post is still hidden:** check the Scheduled Publishing run, confirm
-  `VERCEL_DEPLOY_HOOK` exists, and check Vercel for a deployment triggered by
-  the hook.
-- **The scheduled workflow fails:** review its log in GitHub Actions. A missing
-  or invalid deployment-hook secret is reported by the workflow.
-- **Test the visibility rule locally:** run
-  `python -m unittest discover -s tests -v`. The scheduled-publishing tests
-  include a Jekyll build that checks future posts and explicitly flagged
-  drafts are absent from generated output.
-
-The `/admin/` panel is backed by GitHub through Decap's GitHub backend.
-`admin/config.yml` defines the post collections, editable pages, media library,
-OAuth backend, and local development mode. The terminal service does not
-access this repository directly; it reads only the public generated feeds.
+The separate terminal service runs on a GCP VM and is not part of this site's
+build or deployment. This repository's static feeds are its integration
+boundary.
 
 ## Repository map
 
-| Path | Responsibility |
-|---|---|
-| `_posts/` | Network-security and literature content |
-| `home/`, `about/`, `projects/`, `glossary/`, `recommends/` | Structured site pages |
-| `admin/config.yml` | Decap CMS collections and media configuration |
-| `posts.json` | Public feed consumed by the terminal |
-| `portfolio.json` | Structured profile, projects, skills, and resume metadata |
-| `scripts/sync_resume.py` | Automated sync script extracting Drive resume PDF text and updating the portfolio via Groq with Gemini fallback |
-| `.github/workflows/` | CI, scheduled post publishing, and monthly resume sync |
-| `assets/css/main.scss` | Site-wide styling |
+| Path | Purpose |
+| --- | --- |
+| `_posts/netsec/`, `_posts/literature/` | Blog posts |
+| `_layouts/`, `_includes/`, `_sass/` | Jekyll layouts, shared markup, and styles |
+| `admin/config.yml` | Decap collections, GitHub backend, and media settings |
+| `assets/js/` | Site interactions and assistant widget |
+| `api/vaani/` | Vercel functions for voice sessions and EmailJS configuration |
+| `scripts/scheduled_publishing.py` | Finds newly due posts |
+| `scripts/sync_resume.py` | Monthly resume and portfolio sync |
+| `.github/workflows/` | CI, scheduled publishing, and resume sync |
+| `vercel.json` | Vercel build settings and redirects |
 
-## Project policies
+## Security and project policies
 
-This repository is public for portfolio review, but it is not open source and
-does not grant a public reuse license. See [LICENSE](LICENSE) for the rights
-notice. Issues and pull requests are welcome; review the [contribution
-guide](CONTRIBUTING.md) before proposing code changes. Also see the
-[Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md),
-[Support](SUPPORT.md), and [Governance](GOVERNANCE.md).
-
-## Security and operations
-
-- GitHub OAuth is handled by the dedicated Decap OAuth service.
-- Cloudinary stores uploaded editorial media; credentials are not part of the
-  static site output.
-- The site has no runtime database or public server-side application process.
-- The terminal is deployed separately, so a terminal outage does not take down
-  the portfolio and blog.
-
-## License
-
-Personal project; all rights reserved. See [LICENSE](LICENSE).
+- Do not commit credentials, OAuth secrets, API keys, or the Vercel deployment
+  hook URL.
+- The site has no runtime database. Vaani and EmailJS credentials are kept in
+  Vercel environment variables; scheduled publishing uses a GitHub Actions
+  secret.
+- This repository is public for portfolio review but is not open source. See
+  [LICENSE](LICENSE) for reuse terms.
+- See [CONTRIBUTING.md](CONTRIBUTING.md),
+  [SECURITY.md](SECURITY.md), and [SUPPORT.md](SUPPORT.md) for project
+  policies.
