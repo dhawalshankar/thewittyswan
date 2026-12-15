@@ -119,6 +119,9 @@ def main() -> int:
     parser.add_argument("--now", type=_parse_instant)
     args = parser.parse_args()
 
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+
     now = args.now or datetime.now(IST)
     repository = Path(__file__).resolve().parents[1]
     try:

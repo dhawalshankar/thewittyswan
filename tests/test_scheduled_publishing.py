@@ -52,7 +52,7 @@ class ScheduledPublishingTests(unittest.TestCase):
         self.assertEqual([post.path for post in due_posts], [due])
 
     def test_cli_writes_due_status_for_github_actions(self):
-        self.write_post("2026-12-15-due.md", "2026-12-15 10:00:00 +05:30")
+        self.write_post("2026-12-15-due-🌐.md", "2026-12-15 10:00:00 +05:30")
         output = self.repository / "github-output.txt"
         script = Path(__file__).resolve().parents[1] / "scripts" / "scheduled_publishing.py"
 
@@ -64,7 +64,11 @@ class ScheduledPublishingTests(unittest.TestCase):
                 "2026-12-15T10:00:00+05:30",
             ],
             check=True,
-            env={**os.environ, "GITHUB_OUTPUT": str(output)},
+            env={
+                **os.environ,
+                "GITHUB_OUTPUT": str(output),
+                "PYTHONIOENCODING": "cp1252",
+            },
         )
 
         self.assertEqual(output.read_text(encoding="utf-8"), "due=true\n")
