@@ -6,10 +6,6 @@ Jekyll, managed through Decap CMS, and deployed to
 
 [![CI](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DhawalShankar/thewittyswan/actions/workflows/ci.yml)
 
-![A workspace for writing and building software](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80)
-
-*Illustrative workspace photo via [Unsplash](https://unsplash.com/license).*
-
 ## How the site works
 
 The site is static at runtime: Jekyll turns Markdown and templates into files,
@@ -51,9 +47,17 @@ repository.
 The separate Go terminal project consumes the site's public JSON feeds. It is
 deployed separately; the website does not depend on the terminal being online.
 
-![Bookshelves representing the site's literature collection](https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80)
+## Website screenshots
 
-*Illustrative library photo via [Unsplash](https://unsplash.com/license).*
+Captured from the live site with Playwright.
+
+| Home | Netsec |
+| --- | --- |
+| ![Home page](.github/readme-images/readme-home.png) | ![Netsec posts](.github/readme-images/readme-netsec.png) |
+
+| Literature | Article |
+| --- | --- |
+| ![Literature posts](.github/readme-images/readme-literature.png) | ![Netsec article](.github/readme-images/readme-article.png) |
 
 ## Content
 
