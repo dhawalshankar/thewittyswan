@@ -7,3 +7,13 @@ module Jekyll
 end
 
 Liquid::Template.register_filter(Jekyll::ISTDateFilters)
+
+Jekyll::Hooks.register :site, :post_read do |site|
+  site.posts.docs.reject! do |post|
+    draft = post.data["draft"].to_s.casecmp("true").zero?
+    unpublished = post.data["published"].to_s.casecmp("false").zero?
+    status = %w[draft unpublished].include?(post.data["status"].to_s.downcase)
+
+    draft || unpublished || status
+  end
+end

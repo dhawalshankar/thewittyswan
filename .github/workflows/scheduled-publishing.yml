@@ -1,0 +1,79 @@
+name: Scheduled Publishing
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report due posts without triggering a Vercel deployment"
+        type: boolean
+        default: true
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: scheduled-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish-due-posts:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find the previous successful scheduled check
+        id: previous-check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "scheduled-publishing.yml",
+              event: "schedule",
+              status: "success",
+              per_page: 100,
+            });
+            const previous = data.workflow_runs.find(
+              (run) => String(run.id) !== context.runId
+            );
+            core.setOutput("since", previous?.created_at ?? "");
+
+      - name: Check for newly due posts
+        id: due-posts
+        shell: bash
+        env:
+          PREVIOUS_CHECK: ${{ steps.previous-check.outputs.since }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            python scripts/scheduled_publishing.py
+          elif [[ -n "$PREVIOUS_CHECK" ]]; then
+            python scripts/scheduled_publishing.py --since "$PREVIOUS_CHECK"
+          else
+            python scripts/scheduled_publishing.py
+          fi
+
+      - name: Trigger a production deployment
+        if: >-
+          steps.due-posts.outputs.due == 'true' &&
+          (github.event_name == 'schedule' || inputs.dry_run == false)
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [[ -z "$VERCEL_DEPLOY_HOOK" ]]; then
+            echo "::error::Add the VERCEL_DEPLOY_HOOK repository secret."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            --request POST "$VERCEL_DEPLOY_HOOK" \
+            --output /dev/null
+          echo "Vercel production deployment requested."

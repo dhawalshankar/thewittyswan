@@ -153,6 +153,24 @@ hosted resume PDF. The GCP VM is managed separately through the completed
 SSH/bash deployment workflow, with Caddy handling HTTPS and path routing for
 the terminal.
 
+### Scheduled posts
+
+Posts in the Netsec and Literature Decap collections use their existing
+`date` field for publication time. Enter the time in Asia/Kolkata (UTC+05:30);
+the CMS datetime picker follows the browser's timezone, so set the browser to
+Asia/Kolkata when scheduling. The post must be approved and merged to `main`
+before its scheduled time. Decap's editorial workflow keeps drafts on their
+own branches, while Jekyll excludes future-dated posts and posts explicitly
+marked `draft: true` or `published: false`.
+
+The Scheduled Publishing GitHub Action checks every 15 minutes. When a
+published post becomes due, it calls a Vercel deployment hook to rebuild
+`main`; Jekyll's normal build continues to hide future-dated posts in the
+meantime. To enable it, create a Vercel Deployment Hook for the production
+project and `main` branch, then save its URL as the repository Actions secret
+`VERCEL_DEPLOY_HOOK` (Settings → Secrets and variables → Actions). The
+workflow can also be run manually in dry-run mode to list posts that are due.
+
 The `/admin/` workflow uses Decap CMS with GitHub-backed content updates.
 `admin/config.yml` defines the editable collections, media library, OAuth
 backend, and local development mode. The terminal service does not access the
