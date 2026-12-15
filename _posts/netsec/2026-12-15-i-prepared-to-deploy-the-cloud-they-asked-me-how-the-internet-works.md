@@ -635,7 +635,7 @@ A few tools I want to spend more time with:
 
 **Wireshark:** To capture and inspect packets and understand what is happening at different network layers.
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Cisco_Packet_Tracer_Icon.png" alt="Cisco Packet Tracer icon" width="100" height="100" style="display:block;width:100px;height:100px;object-fit:contain;margin:12px 0;" />
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-1o8TNilAqG3Q2bjBWk3YGvlTxEXGKZpSP_ApL4NluA&s" alt="Cisco Packet Tracer icon" width="100" height="100" style="display:block;width:100px;height:100px;object-fit:contain;margin:12px 0;" />
 
 **Cisco Packet Tracer:** To build network topologies and practise routing, switching and network configuration.
 
