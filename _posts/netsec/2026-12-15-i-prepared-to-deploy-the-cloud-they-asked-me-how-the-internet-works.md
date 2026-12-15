@@ -1,6 +1,6 @@
 ---
 title: I Prepared to Deploy the Cloud. They Asked Me How the Internet Works.
-date: 2026-12-15 16:00:00 +05:30
+date: 2026-12-21 16:00:00 +05:30
 categories:
   - netsec
 layout: post
