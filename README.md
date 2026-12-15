@@ -51,13 +51,13 @@ deployed separately; the website does not depend on the terminal being online.
 
 Captured from the live site with Playwright.
 
-| Home | Netsec |
+| Landing | Home |
 | --- | --- |
-| ![Home page](.github/readme-images/readme-home.png) | ![Netsec posts](.github/readme-images/readme-netsec.png) |
+| ![Landing page](.github/readme-images/readme-landing.png) | ![Home page](.github/readme-images/readme-home.png) |
 
-| Literature | Article |
+| Netsec | Literature |
 | --- | --- |
-| ![Literature posts](.github/readme-images/readme-literature.png) | ![Netsec article](.github/readme-images/readme-article.png) |
+| ![Netsec posts](.github/readme-images/readme-netsec.png) | ![Literature posts](.github/readme-images/readme-literature.png) |
 
 ## Content
 
