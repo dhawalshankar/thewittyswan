@@ -45,6 +45,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body:not(.fork-body) {
+  position: relative;
+  isolation: isolate;
+}
+
+body:not(.fork-body)::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(280px, 34vw, 520px);
+  background:
+    linear-gradient(90deg, var(--bg) 0%, transparent 28%),
+    url("../img/hans.png") center 28% / cover no-repeat;
+  opacity: 0.48;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18%);
+}
+
+@media (max-width: 640px) {
+  body:not(.fork-body)::before {
+    width: 44vw;
+    opacity: 0.22;
+  }
+}
+
 /* Link treatments */
 a {
   color: var(--text);
@@ -858,8 +887,12 @@ main li strong {
 }
 
 .split-human .split-blur {
-  background: radial-gradient(circle at 35% 35%, #ebdcc9, transparent 55%),
-              radial-gradient(circle at 65% 65%, #dec29f, transparent 60%);
+  inset: 0;
+  filter: none;
+  opacity: 0.82;
+  background:
+    linear-gradient(rgba(250, 247, 242, 0.18), rgba(250, 247, 242, 0.18)),
+    url("../img/hans.png") center 28% / cover no-repeat;
 }
 
 .split-half:hover {
