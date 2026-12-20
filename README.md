@@ -59,6 +59,16 @@ Captured from the live site with Playwright.
 | --- | --- |
 | ![Netsec posts](.github/readme-images/readme-netsec.png) | ![Literature posts](.github/readme-images/readme-literature.png) |
 
+The landing page is a two-sided entry point: the developer side uses the
+animated `assets/img/giphy.gif` at low opacity, while the human side uses
+`assets/img/hans.png` at low opacity. The same human portrait is used subtly
+along the right edge of the human-site pages; `assets/css/main.scss` keeps
+these backgrounds responsive and de-emphasized on small screens.
+
+The site also provides a persisted dark theme. It follows the visitor's
+system preference on the first visit, and can be changed from the theme
+button in the header or on the landing page.
+
 ## Content
 
 - `_posts/netsec/` and `_posts/literature/` contain blog posts. Both
@@ -228,7 +238,9 @@ boundary.
 | `_posts/netsec/`, `_posts/literature/` | Blog posts |
 | `_layouts/`, `_includes/`, `_sass/` | Jekyll layouts, shared markup, and styles |
 | `admin/config.yml` | Decap collections, GitHub backend, and media settings |
-| `assets/js/` | Site interactions and assistant widget |
+| `assets/css/main.scss` | Shared responsive styles, including the landing-page split backdrops |
+| `assets/img/hans.png`, `assets/img/giphy.gif` | Low-opacity human and developer landing-page artwork |
+| `assets/js/` | Site interactions, theme toggle, and assistant widget |
 | `api/vaani/` | Vercel functions for voice sessions and EmailJS configuration |
 | `scripts/scheduled_publishing.py` | Finds newly due posts |
 | `scripts/sync_resume.py` | Monthly resume and portfolio sync |

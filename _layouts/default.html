@@ -4,6 +4,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("thewittyswan-theme");
+        var theme = savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    }());
+  </script>
   {% seo %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
@@ -30,6 +41,9 @@
       <a href="{{ '/recommends/' | relative_url }}" class="{% if page.url contains '/recommends/' %}active{% endif %}">recommends</a>
       <a href="{{ '/now/' | relative_url }}" class="{% if page.url contains '/now/' %}active{% endif %}">now</a>
       <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      </button>
     </nav>
   </header>
   <main>
@@ -86,6 +100,7 @@
       <span>TheWittySwan assistant</span>
     </button>
   </aside>
+  <script type="module" src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/vaani-assistant.js' | relative_url }}"></script>
 </body>
 
