@@ -882,16 +882,20 @@ main li strong {
 }
 
 .split-dev .split-blur {
-  background: radial-gradient(circle at 35% 35%, #cbd5e1, transparent 55%),
-              radial-gradient(circle at 65% 65%, #94a3b8, transparent 60%);
+  inset: 0;
+  filter: none;
+  opacity: 0.28;
+  background:
+    linear-gradient(rgba(250, 247, 242, 0.62), rgba(250, 247, 242, 0.62)),
+    url("../img/giphy.gif") center / cover no-repeat;
 }
 
 .split-human .split-blur {
   inset: 0;
   filter: none;
-  opacity: 0.82;
+  opacity: 0.42;
   background:
-    linear-gradient(rgba(250, 247, 242, 0.18), rgba(250, 247, 242, 0.18)),
+    linear-gradient(rgba(250, 247, 242, 0.52), rgba(250, 247, 242, 0.52)),
     url("../img/hans.png") center 28% / cover no-repeat;
 }
 
@@ -900,8 +904,15 @@ main li strong {
 }
 
 .split-half:hover .split-blur {
-  opacity: 0.9;
   transform: scale(1.06);
+}
+
+.split-dev:hover .split-blur {
+  opacity: 0.38;
+}
+
+.split-human:hover .split-blur {
+  opacity: 0.48;
 }
 
 .split-content {
