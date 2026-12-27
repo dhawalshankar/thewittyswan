@@ -411,7 +411,7 @@ If they drift apart, the rendered cursor will appear somewhere it should not.
 Cursor activity might seem harmless compared with passwords or personal information.
 
 
-However, interaction [telemetry](https://www.cloudflare.com/learning/analytics/what-is-telemetry/) can reveal behavioural information.
+However, interaction [telemetry](https://www.ibm.com/think/topics/telemetry) can reveal behavioural information.
 
 
 For example, it may expose:
