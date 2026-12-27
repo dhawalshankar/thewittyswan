@@ -35,7 +35,7 @@ Recordly is an [open-source](https://opensource.org/osd) screen recorder and edi
 **Website:** [https://recordly.dev](https://recordly.dev)
 
 
-<img src="https://repository-images.githubusercontent.com/1180325220/798b834c-1f04-43bc-825b-4f7d1870956a" alt="Recordly GitHub project" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" />
+<img src="https://camo.githubusercontent.com/294de8865b3039c3bbae7a52bb312662cee34334934d804db281f82580a46c25/68747470733a2f2f692e706f7374696d672e63632f375073574d6243442f73686172696e672e706e67" alt="Recordly GitHub project" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" />
 
 
 I am not claiming to have built Recordly or to know how its developers use AI internally. My objective is different: to understand its architecture, examine its engineering decisions and explore how AI can help us investigate a complex codebase.
