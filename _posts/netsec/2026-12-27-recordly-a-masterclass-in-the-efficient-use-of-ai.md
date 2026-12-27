@@ -761,7 +761,7 @@ But we should still ask:
 These are the kinds of questions a security-conscious engineer should ask.
 
 
-## 9. [Redact](https://recordly.dev)ion: Can We Automatically Prevent Information Leakage?
+## 9. [Redaction](https://en.wikipedia.org/wiki/Redaction): Can We Automatically Prevent Information Leakage?
 
 
 Imagine recording a software tutorial that accidentally displays an email address or a phone number.
