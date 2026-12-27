@@ -5,8 +5,6 @@ categories:
   - netsec
 layout: post
 ---
-# Recordly: A Masterclass in the Efficient Use of AI
-
 Hello! I'm TheWittySwan, and this week I want to explore something that has been on my mind lately: how can we use Artificial Intelligence to become better software engineers rather than simply faster programmers?
 
 We have reached a point where generating code is no longer the most difficult part of building software.
@@ -23,11 +21,11 @@ That brought me to **Recordly**.
 
 Recordly is an open-source screen recorder and editor designed to create polished demonstrations and walkthroughs. It offers automatic zoom, cursor effects, webcam overlays, captions, annotations, timeline editing and cloud sharing.
 
-Repository: https://github.com/webadderallorg/Recordly
+**Repository:** https://github.com/webadderallorg/Recordly
 
-Website: https://recordly.dev
+**Website:** https://recordly.dev
 
-<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/recordly-hero.gif" alt="Recordly 2.0 official application demonstration" loading="lazy" style="display:block;width:100%;height:auto;max-height:460px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
+<img src="https://repository-images.githubusercontent.com/1180325220/798b834c-1f04-43bc-825b-4f7d1870956a" alt="Recordly GitHub project" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" />
 
 I am not claiming to have built Recordly or to know how its developers use AI internally. My objective is different: to understand its architecture, examine its engineering decisions and explore how AI can help us investigate a complex codebase.
 
@@ -91,19 +89,23 @@ We can then divide its responsibilities into a few broad areas:
 | Export | Produces MP4 and GIF files |
 | Cloud sharing | Publishes recordings and manages feedback |
 
-A simplified mental model:
+A simplified mental model of the application:
 
-```text
-                 RECORDLY
-                    |
-       +------------+------------+
-       |            |            |
-   Recording      Editing      Publishing
-       |            |            |
-    Screen        Timeline     Rendering
-    Audio         Cursor       Encoding
-    Webcam        Zoom         Sharing
+```mermaid
+flowchart TD
+    A[Recordly] --> B[Recording]
+    A --> C[Editing]
+    A --> D[Publishing]
+
+    B --> E[Screen, Audio and Webcam]
+    C --> F[Timeline and Cursor]
+    C --> G[Zoom and Annotations]
+    D --> H[Rendering and Encoding]
+    H --> I[Video Export]
+    H --> J[Cloud Sharing]
 ```
+
+This is a conceptual overview, not a claim about the exact internal module hierarchy.
 
 Now imagine opening an unfamiliar repository.
 
@@ -126,8 +128,6 @@ Recordly is not simply a utility that captures a screenshot and saves it.
 
 It records a display, a selected window or a selected area on supported platforms. It can also include webcam footage, microphone input and system audio.
 
-<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/recordly-example.png" alt="Recordly example video demonstrating the finished recording experience" loading="lazy" style="display:block;width:100%;height:auto;max-height:480px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
-
 Once recording is complete, the application provides an editing experience.
 
 Users can trim clips, rearrange them, add annotations, change playback speed, adjust audio and modify the visual presentation.
@@ -138,27 +138,18 @@ Capturing a video, editing its timeline, composing visual elements and encoding 
 
 Consider this simplified flow:
 
-```text
-       RECORDING SESSION
-              |
-              v
-        SOURCE MEDIA
-              |
-              v
-        EDITOR TIMELINE
-              |
-       +------+------+
-       |             |
-       v             v
-   TRANSFORMS     ANNOTATIONS
-       |             |
-       +------+------+
-              |
-              v
-        FINAL RENDER
-              |
-              v
-         VIDEO EXPORT
+```mermaid
+flowchart TD
+    A[Recording Session] --> B[Source Media]
+    B --> C[Editor Timeline]
+
+    C --> D[Transforms]
+    C --> E[Annotations]
+
+    D --> F[Final Render]
+    E --> F
+
+    F --> G[Video Export]
 ```
 
 This is the first thing I would try to understand when exploring the repository.
@@ -189,23 +180,16 @@ Electron applications commonly separate responsibilities between:
 
 A simplified architecture:
 
-```text
-          USER INTERACTION
-                 |
-                 v
-          RENDERER PROCESS
-                 |
-                 v
-            PRELOAD API
-                 |
-                 v
-            IPC CHANNEL
-                 |
-                 v
-            MAIN PROCESS
-                 |
-                 v
-       OPERATING SYSTEM APIs
+```mermaid
+flowchart TD
+    A[User Interaction] --> B[Renderer Process]
+    B --> C[Preload API]
+    C --> D[IPC Communication]
+    D --> E[Main Process]
+    E --> F[Operating System APIs]
+
+    style B fill:#dbeafe,stroke:#2563eb,color:#172554
+    style E fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
 Why is this separation important?
@@ -233,11 +217,7 @@ This is particularly important in Electron applications, where careless exposure
 
 ### A real engineering example
 
-Recordly's release history documents security-related changes involving:
-
-- Restricting browser recordings to the recordings directory.
-- Constraining renderer navigation and child windows.
-- Scoping capture permissions to the recording HUD.
+Recordly's release history documents security-related changes involving recording permissions and restrictions around renderer navigation and child windows.
 
 These are not merely cosmetic changes.
 
@@ -273,25 +253,22 @@ We need information about cursor movement independent of the visual recording.
 
 Recordly uses cursor activity to suggest automatic zooms and supports smooth cursor effects.
 
-The application allows users to adjust cursor size, motion, click animations and other visual properties.
+The application allows users to adjust cursor size, movement, click animations and other visual properties.
 
 Conceptually, we can think about two streams of information:
 
-```text
-        SCREEN CAPTURE        CURSOR ACTIVITY
-              |                     |
-              v                     v
-         VIDEO FRAMES          POINTER EVENTS
-              |                     |
-              |                COORDINATES
-              |                     |
-              +----------+----------+
-                         |
-                         v
-                    EDITOR STATE
-                         |
-                         v
-                  CURSOR EFFECTS
+```mermaid
+flowchart TD
+    A[Screen Capture] --> B[Video Frames]
+    C[Cursor Tracking] --> D[Pointer Events]
+
+    D --> E[Coordinates and Timestamps]
+
+    B --> F[Editor Timeline]
+    E --> F
+
+    F --> G[Cursor Effects]
+    F --> H[Automatic Zoom]
 ```
 
 Why is this useful?
@@ -409,19 +386,19 @@ Recordly uses PixiJS for its graphics rendering.
 
 Think of a final video frame as a collection of independent visual layers:
 
-```text
-       +----------------------------+
-       |         BACKGROUND         |
-       |                            |
-       |    +------------------+    |
-       |    |                  |    |
-       |    |  RECORDED SCREEN |    |
-       |    |                  |    |
-       |    |  STYLED CURSOR   |    |
-       |    +------------------+    |
-       |                            |
-       |       ANNOTATIONS          |
-       +----------------------------+
+```mermaid
+flowchart TD
+    A[Scene Composition] --> B[Background Layer]
+    A --> C[Recorded Screen]
+    A --> D[Styled Cursor]
+    A --> E[Annotations]
+
+    B --> F[GPU Rendering]
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G[Composed Frame]
 ```
 
 Each layer can have its own position, scale and transformation.
@@ -431,8 +408,6 @@ Want to zoom into the recording while keeping the background unchanged? Transfor
 Want the cursor to remain independent? Render it as another visual element.
 
 Want annotations? Add another layer.
-
-<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/05-editor.gif" alt="Recordly editor showing timeline, scene settings and video composition" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
 
 Why use GPU acceleration?
 
@@ -468,33 +443,23 @@ The application needs to render the required frames, maintain timing, encode the
 
 These are separate operations.
 
-```text
-             EDITOR STATE
-                  |
-                  v
-              SCENE LOGIC
-                  |
-             +----+----+
-             |         |
-             v         v
-          PREVIEW    EXPORT
-                        |
-                        v
-                   FRAME OUTPUT
-                        |
-                        v
-                     ENCODING
-                        |
-                        v
-                    AUDIO + VIDEO
-                        |
-                        v
-                    FINAL MEDIA
+```mermaid
+flowchart TD
+    A[Editor State] --> B[Scene Logic]
+    B --> C[Frame Rendering]
+    C --> D[Video Encoding]
+
+    E[Audio Processing] --> F[Audio Stream]
+
+    D --> G[Media Muxing]
+    F --> G
+
+    G --> H[Final MP4 or GIF]
 ```
 
 Recordly supports MP4 and GIF export.
 
-Its release notes also document improvements to export reliability, including fixes for MP4 exports that previously stalled or dropped audio.
+Its release history also documents improvements to export reliability, including fixes for MP4 exports that previously stalled or dropped audio.
 
 There is one distinction worth remembering:
 
@@ -546,37 +511,18 @@ This is an important distinction.
 
 Consider two different architectures:
 
-```text
-         LOCAL-FIRST MODEL
+```mermaid
+flowchart TD
+    A[User Computer] --> B[Recording]
+    B --> C[Local Editing]
+    C --> D[Local Project]
+    C --> E[Export]
 
-       USER'S COMPUTER
-              |
-              v
-       RECORDING + EDITING
-              |
-              v
-         LOCAL EXPORT
-              |
-              v
-       OPTIONAL UPLOAD
-```
+    E --> F{Publish?}
 
-```text
-        CLOUD-DEPENDENT MODEL
-
-       USER'S COMPUTER
-              |
-              v
-         RECORDING
-              |
-              v
-       CLOUD PROCESSING
-              |
-              v
-          EDITING
-              |
-              v
-          EXPORT
+    F -->|No| G[Local Storage]
+    F -->|Yes| H[Cloud Upload]
+    H --> I[Share Link]
 ```
 
 The first architecture can reduce unnecessary exposure of raw recordings.
@@ -620,8 +566,6 @@ Its documentation describes a feature that scans recordings on macOS for:
 
 Users can review detected information and apply masks.
 
-<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/01-automatic-zooms.gif" alt="Recordly automatic zoom demonstration" loading="lazy" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
-
 This is an interesting example of privacy engineering.
 
 But there is an important warning in the project's documentation:
@@ -653,39 +597,32 @@ Recordly 2.0 introduced cloud sharing.
 
 Users can publish a recording, create a share link and allow viewers to leave comments or reactions at particular moments.
 
-<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/06-share-link.gif" alt="Recordly publishing a video and creating a share link" loading="lazy" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
-
 This makes collaboration easier.
 
 But every time information moves from a local machine to an external service, the security boundary changes.
 
-```text
-       LOCAL COMPUTER
-             |
-             v
-        VIDEO EXPORT
-             |
-             v
-        UPLOAD SERVICE
-             |
-             v
-         SHARE LINK
-             |
-       +-----+------+
-       |            |
-       v            v
-    VIEWER A     VIEWER B
+```mermaid
+flowchart TD
+    A[Local Computer] --> B[Video Export]
+    B --> C[Upload Service]
+    C --> D[Hosted Recording]
+    D --> E[Share Link]
+
+    E --> F[Viewer A]
+    E --> G[Viewer B]
+
+    H[Password Protection] -.-> D
 ```
 
 I found some particularly important details in Recordly's privacy policy.
 
-**1. Standard sharing links**
+### 1. Standard sharing links
 
 Anyone who obtains a standard sharing link can open it, including someone to whom it is forwarded.
 
 Password protection is available, but a link should not be mistaken for a private account login.
 
-**2. Encryption**
+### 2. Encryption
 
 Recordly states that hosted recordings are stored without end-to-end encryption.
 
@@ -697,13 +634,11 @@ With end-to-end encryption, the service provider should not be able to decrypt t
 
 Without it, we should not assume that only the sender and intended recipient can access the media.
 
-**3. Data retention**
+### 3. Data retention
 
-The privacy policy documents different retention periods for free and paid hosted recordings.
+The privacy policy documents different retention periods for free and paid hosted recordings. Free hosted recordings normally expire after seven days, while paid retention depends on subscription status.
 
-Free hosted recordings normally expire after seven days. Paid retention depends on the subscription status.
-
-**4. Third-party services**
+### 4. Third-party services
 
 Recordly uses external providers for functions such as authentication, cloud storage, payments and website analytics.
 
@@ -750,6 +685,20 @@ Identifying an attack surface does not prove that an application is vulnerable.
 For example, the existence of IPC communication is not itself a vulnerability. Poorly validated or excessively privileged IPC communication can become one.
 
 Likewise, cloud sharing is not inherently insecure. Its security depends on the actual implementation of authentication, authorisation, storage and encryption.
+
+We can represent a simplified threat-modelling process like this:
+
+```mermaid
+flowchart TD
+    A[Identify Assets] --> B[Identify Trust Boundaries]
+    B --> C[Map Data Flows]
+    C --> D[Identify Threats]
+    D --> E[Assess Impact and Likelihood]
+    E --> F[Select Security Controls]
+    F --> G[Test and Verify]
+    G --> H[Review Again]
+    H -.-> B
+```
 
 This is where I would use AI as a research assistant.
 
