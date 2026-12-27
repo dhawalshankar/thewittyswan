@@ -1,11 +1,13 @@
 ---
 title: "Recordly: A Masterclass in the Efficient Use of AI"
-date: 2026-12-27 14:50:00 +05:30
+date: 2026-12-27 10:00:00 +05:30
 categories:
   - netsec
 layout: post
 ---
-Hello! I'm TheWittySwan, and this week I want to explore something that has been on my mind lately: how we can use Artificial Intelligence to become better software engineers rather than simply faster programmers.
+# Recordly: A Masterclass in the Efficient Use of AI
+
+Hello! I'm TheWittySwan, and this week I want to explore something that has been on my mind lately: how can we use Artificial Intelligence to become better software engineers rather than simply faster programmers?
 
 We have reached a point where generating code is no longer the most difficult part of building software.
 
@@ -17,23 +19,33 @@ But there is a question I find much more interesting:
 
 I wanted to explore this question through a real software project rather than another theoretical discussion about AI replacing developers.
 
-That brought me to Recordly.
+That brought me to **Recordly**.
 
-Recordly is an open-source screen recorder and editor that creates polished demonstration videos with features such as automatic zoom, cursor effects, backgrounds, annotations and video export.
+Recordly is an open-source screen recorder and editor designed to create polished demonstrations and walkthroughs. It offers automatic zoom, cursor effects, webcam overlays, captions, annotations, timeline editing and cloud sharing.
 
-With approximately 38.9k GitHub stars and an AGPL-3.0 licence, it is an interesting project to examine from an engineering perspective.
+Repository: https://github.com/webadderallorg/Recordly
 
-Repository: https://github.com/webadderallorg/recordly
+Website: https://recordly.dev
 
-<escape><img src="https://repository-images.githubusercontent.com/1180325220/798b834c-1f04-43bc-825b-4f7d1870956a" alt="Recordly GitHub project" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;margin:28px auto 10px;border-radius:10px;" /></escape>
+<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/recordly-hero.gif" alt="Recordly 2.0 official application demonstration" loading="lazy" style="display:block;width:100%;height:auto;max-height:460px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
 
-I am not claiming to have built Recordly or to know how its developers used AI internally. My objective is different: to understand its architecture and explore how AI can help us investigate, learn and reason about a complex codebase.
+I am not claiming to have built Recordly or to know how its developers use AI internally. My objective is different: to understand its architecture, examine its engineering decisions and explore how AI can help us investigate a complex codebase.
 
-A screen recorder sounds like a simple application.
+There is another reason I find this project particularly interesting.
 
-But what happens when it needs to capture the operating system's screen, track cursor movements independently, automatically zoom into interactions, render multiple visual layers using the GPU and export a synchronised video?
+A screen recorder is also a security-sensitive application.
 
-Let's find out.
+Think about everything that can appear on a computer screen: passwords, API keys, private conversations, financial dashboards, internal company tools and personal information.
+
+A recording application potentially handles all of it.
+
+That gives us an opportunity to examine Recordly from three perspectives:
+
+1. Software architecture.
+2. Efficient AI-assisted engineering.
+3. Network Security and privacy engineering.
+
+Let's get started.
 
 ## 1. Understanding the Repository Before Writing Code
 
@@ -45,30 +57,52 @@ It might produce a working prototype, but a prototype is not necessarily a well-
 
 Before writing code, I prefer to understand the problem.
 
-For Recordly, we can divide the application into several responsibilities:
+The first thing I would investigate in Recordly is its repository structure and dependency manifest.
+
+A few useful places to begin:
+
+```bash
+git clone https://github.com/webadderallorg/Recordly.git
+
+cd Recordly
+
+# Understand the repository
+ls -la
+
+# Inspect project dependencies and scripts
+cat package.json
+
+# Explore the source tree
+find . -maxdepth 2 -type d
+```
+
+This gives us an initial understanding of the project.
+
+We can then divide its responsibilities into a few broad areas:
 
 | Component | Responsibility |
 |---|---|
-| Screen Capture | Captures the desktop |
-| Audio Capture | Records audio input |
-| Cursor Tracking | Tracks pointer movement and events |
-| Editing Interface | Manages the timeline and editing controls |
-| Zoom Engine | Controls camera movement and framing |
-| Graphics Engine | Composites visual layers |
-| Export Pipeline | Produces MP4 or GIF output |
+| Recording | Captures screen, webcam and audio |
+| Editing | Manages clips, timeline and annotations |
+| Cursor effects | Smooths movement and highlights clicks |
+| Zoom engine | Guides attention towards interactions |
+| Graphics | Composes backgrounds and visual layers |
+| Captions | Generates and edits subtitles |
+| Export | Produces MP4 and GIF files |
+| Cloud sharing | Publishes recordings and manages feedback |
 
-This gives us an initial mental model of the application.
+A simplified mental model:
 
 ```text
-              RECORDLY
-                 |
-     +-----------+-----------+
-     |           |           |
-   Capture     Editing     Export
-     |           |           |
-   Screen      Timeline    Rendering
-   Audio       Cursor      Encoding
-               Zoom        MP4 / GIF
+                 RECORDLY
+                    |
+       +------------+------------+
+       |            |            |
+   Recording      Editing      Publishing
+       |            |            |
+    Screen        Timeline     Rendering
+    Audio         Cursor       Encoding
+    Webcam        Zoom         Sharing
 ```
 
 Now imagine opening an unfamiliar repository.
@@ -77,127 +111,151 @@ Instead of asking AI to explain the entire project, we can ask smaller questions
 
 - What is the application entry point?
 - Which modules handle recording?
-- How does the renderer communicate with the main process?
-- Where is the editing state maintained?
-- Which libraries are responsible for graphics rendering?
+- Where is editing state maintained?
+- Which libraries handle graphics rendering?
 - How does the export pipeline work?
-
-This approach is particularly useful when exploring a large codebase.
+- Which modules communicate with external services?
 
 AI can help us navigate unfamiliar files and identify relevant modules. We can then inspect those files ourselves and verify the relationships.
 
 **The first job of AI should be to reduce the time required to understand an unfamiliar system, not to make architectural decisions on our behalf.**
 
-## 2. Electron: Understanding the Main and Renderer Processes
+## 2. Understanding the Recording and Editing Pipeline
 
-Recordly is built using Electron.
+Recordly is not simply a utility that captures a screenshot and saves it.
 
-Electron allows developers to build desktop applications using web technologies. However, its architecture is more interesting than simply running a website inside a desktop window.
+It records a display, a selected window or a selected area on supported platforms. It can also include webcam footage, microphone input and system audio.
 
-It has two important execution environments.
+<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/recordly-example.png" alt="Recordly example video demonstrating the finished recording experience" loading="lazy" style="display:block;width:100%;height:auto;max-height:480px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
 
-**Main Process**
+Once recording is complete, the application provides an editing experience.
 
-The main process manages application lifecycle, windows, native integrations and privileged desktop operations.
+Users can trim clips, rearrange them, add annotations, change playback speed, adjust audio and modify the visual presentation.
 
-**Renderer Process**
+The interesting part is that these responsibilities are not interchangeable.
 
-The renderer process handles the user interface and editing experience.
+Capturing a video, editing its timeline, composing visual elements and encoding the final output are different engineering problems.
 
-A properly isolated renderer should not have unrestricted access to Node.js or operating-system APIs.
-
-Why does this matter?
-
-Imagine clicking the Record button.
-
-The renderer needs to request a recording operation. The main process coordinates the necessary operation through a controlled communication mechanism, commonly IPC and a preload bridge.
+Consider this simplified flow:
 
 ```text
-       USER CLICKS RECORD
-                |
-                v
-       SANDBOXED RENDERER
-                |
-          CONTROLLED IPC
-                |
-                v
-          ELECTRON MAIN
-                |
-                v
-         NATIVE CAPTURE
-                |
-                v
-        RECORDING STARTS
+       RECORDING SESSION
+              |
+              v
+        SOURCE MEDIA
+              |
+              v
+        EDITOR TIMELINE
+              |
+       +------+------+
+       |             |
+       v             v
+   TRANSFORMS     ANNOTATIONS
+       |             |
+       +------+------+
+              |
+              v
+        FINAL RENDER
+              |
+              v
+         VIDEO EXPORT
 ```
 
-This separation provides a security boundary and makes responsibilities easier to manage.
+This is the first thing I would try to understand when exploring the repository.
 
-However, it introduces additional engineering considerations.
+How does the application represent a recording?
 
-What happens if the renderer closes while recording is active?
+How does it preserve edits?
 
-What if the capture operation fails?
+How does it know which transformations to apply at a particular timestamp?
 
-What if the main process returns an error?
+And how does it ensure that the exported video matches what the user sees in the editor?
 
-How does the interface know whether recording is actually active?
+These questions lead us towards some interesting software engineering concepts.
 
-These are the kinds of questions that distinguish a working interface from a reliable desktop application.
+## 3. Electron and the Security of Desktop Applications
+
+Recordly is a desktop application.
+
+Electron makes it possible to build desktop applications using web technologies, but it also introduces an important architectural consideration: the application has access to capabilities that an ordinary website does not.
+
+Electron applications commonly separate responsibilities between:
+
+**Main Process:** Manages application lifecycle, windows and privileged desktop operations.
+
+**Renderer Process:** Displays the interface and handles user interactions.
+
+**Preload Script:** Provides a controlled bridge between the renderer and privileged functionality.
+
+A simplified architecture:
+
+```text
+          USER INTERACTION
+                 |
+                 v
+          RENDERER PROCESS
+                 |
+                 v
+            PRELOAD API
+                 |
+                 v
+            IPC CHANNEL
+                 |
+                 v
+            MAIN PROCESS
+                 |
+                 v
+       OPERATING SYSTEM APIs
+```
+
+Why is this separation important?
+
+Imagine a user opening a webpage inside an Electron application.
+
+If the renderer has unrestricted access to Node.js APIs, a vulnerability in that renderer could potentially become a much larger security problem.
+
+This brings us to a fundamental Network Security principle.
+
+### The principle of least privilege
+
+Every component should receive only the permissions necessary to perform its responsibility.
+
+For example:
+
+- The interface needs to display recording controls.
+- The capture component needs permission to access selected media sources.
+- The export component needs access to the files it processes.
+- An external integration should not automatically receive unrestricted access to every local file.
+
+Why give a component more authority than it needs?
+
+This is particularly important in Electron applications, where careless exposure of privileged APIs can turn a renderer compromise into a much larger security problem.
+
+### A real engineering example
+
+Recordly's release history documents security-related changes involving:
+
+- Restricting browser recordings to the recordings directory.
+- Constraining renderer navigation and child windows.
+- Scoping capture permissions to the recording HUD.
+
+These are not merely cosmetic changes.
+
+They demonstrate how seemingly ordinary application features can create security boundaries that developers must explicitly enforce.
 
 **How AI can help us here**
 
-We can ask an AI model to explain Electron's process architecture, identify the relevant IPC mechanisms and help trace a recording request through the repository.
-
-But we should not stop at the explanation.
-
-Open the relevant files. Follow the function calls. Verify which process performs each operation.
-
-An AI-generated architecture diagram is useful only when it represents the actual implementation.
-
-## 3. Screen Capture Is an Operating-System Problem
-
-Now comes the interesting part.
-
-A screen recorder needs access to something that does not belong to the application itself: the operating system's display.
-
-And different operating systems provide different ways of accessing it.
-
-Recordly combines Electron with platform-specific capture implementations.
-
-| Platform | Capture approach |
-|---|---|
-| macOS | ScreenCaptureKit-based workflow |
-| Windows | Native Windows Graphics Capture helper |
-| Linux | Electron desktop capture with platform-specific limitations |
-
-Audio capture introduces additional considerations.
-
-For example, Windows uses WASAPI for native audio integration, while macOS has ScreenCaptureKit-based capabilities. PipeWire is relevant to Linux system-audio workflows.
-
-The important distinction is that screen capture and audio capture are separate responsibilities.
-
-<escape><img src="https://framerusercontent.com/images/aVwmKsmiypdNOpxDsLaiKOxE.png?height=642&width=912" alt="Recordly recording interface" loading="lazy" style="display:block;width:100%;height:auto;max-height:430px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
-
-Consider the complexity.
-
-An application might work perfectly on one operating system and fail on another because of:
-
-- Permission restrictions.
-- Different capture APIs.
-- Audio-device behaviour.
-- Display scaling.
-- Cursor visibility.
-- Operating-system updates.
-
-This is where AI-assisted research becomes valuable.
-
 We can ask:
 
-"Compare ScreenCaptureKit and Windows Graphics Capture. What are their differences in terms of permissions, capabilities and integration?"
+"Explain how Electron main, renderer and preload processes communicate in this repository. Identify privileged operations exposed through IPC and explain the security implications."
 
-We can then consult the official documentation and investigate how the repository handles each platform.
+Then inspect the actual implementation.
 
-This is a much better learning exercise than asking AI to write a universal screen-capture function and hoping it works everywhere.
+Do not assume that an AI-generated architecture diagram represents the real application.
+
+Follow the function calls. Check which process performs each operation. Examine how requests are validated.
+
+That is how we turn AI-assisted exploration into actual engineering knowledge.
 
 ## 4. Cursor Tracking: Why Capturing Pixels Is Not Enough
 
@@ -213,12 +271,14 @@ Not conveniently.
 
 We need information about cursor movement independent of the visual recording.
 
-Recordly uses cursor-event tracking, including native hooking capabilities such as `uiohook-napi`.
+Recordly uses cursor activity to suggest automatic zooms and supports smooth cursor effects.
 
-Conceptually, the application works with two different streams:
+The application allows users to adjust cursor size, motion, click animations and other visual properties.
+
+Conceptually, we can think about two streams of information:
 
 ```text
-        SCREEN CAPTURE        CURSOR TRACKING
+        SCREEN CAPTURE        CURSOR ACTIVITY
               |                     |
               v                     v
          VIDEO FRAMES          POINTER EVENTS
@@ -228,10 +288,10 @@ Conceptually, the application works with two different streams:
               +----------+----------+
                          |
                          v
-                   TIMELINE STATE
+                    EDITOR STATE
                          |
                          v
-                   STYLED CURSOR
+                  CURSOR EFFECTS
 ```
 
 Why is this useful?
@@ -240,11 +300,11 @@ Because the original cursor is embedded in the recorded image. It cannot be mani
 
 Separate cursor information makes it possible to:
 
-- Change cursor appearance.
 - Smooth cursor movement.
 - Animate clicks.
-- Position a styled cursor above the recording.
-- Use pointer activity to guide zoom behaviour.
+- Adjust cursor appearance.
+- Guide automatic zoom behaviour.
+- Maintain consistent cursor sizing during zoom.
 
 But this creates another problem.
 
@@ -254,19 +314,32 @@ Both must correspond to the same moment.
 
 If they drift apart, the rendered cursor will appear somewhere it should not.
 
-There can also be platform-specific limitations. If the original cursor cannot be hidden, both the original and rendered cursors may appear.
+### The Network Security perspective
 
-**How AI can help us here**
+Cursor activity might seem harmless compared with passwords or personal information.
 
-This is an excellent problem to investigate using AI.
+However, interaction telemetry can reveal behavioural information.
 
-We can ask it to explain timestamp synchronisation, coordinate normalisation, interpolation and event sampling.
+For example, it may expose:
 
-We can even ask it to construct a small simulation demonstrating how cursor coordinates change when a display is scaled.
+- Which interface elements a person interacts with.
+- How they navigate an application.
+- Which parts of a dashboard they inspect.
+- The timing of particular interactions.
 
-The objective is not to generate a complete cursor-tracking implementation immediately.
+In some environments, even ordinary interaction data can reveal confidential workflows.
 
-It is to understand the problem well enough to recognise a correct implementation.
+This is why we should not automatically classify telemetry as harmless simply because it does not contain text or passwords.
+
+When examining an application that collects input events, ask:
+
+- Where is the telemetry stored?
+- Is it associated with a particular recording?
+- How long is it retained?
+- Can another component access it?
+- Is it transmitted outside the machine?
+
+These are excellent questions to investigate in a real codebase.
 
 ## 5. Automatic Zoom: A Little Mathematics Behind a Better Experience
 
@@ -278,9 +351,7 @@ The recording captures everything. But does the viewer know where to look?
 
 A good demonstration video should guide attention.
 
-Recordly's automatic zoom functionality makes this particularly interesting.
-
-Cursor activity and timeline regions can help determine where the visual framing should move.
+Recordly uses cursor activity to suggest where to zoom in. Users can adjust the zoom's timing, focus and magnification through the timeline.
 
 A simplified process would look like this:
 
@@ -320,14 +391,6 @@ A smaller value creates slower movement. A larger value creates a more responsiv
 
 More sophisticated spring-damper models can produce smoother motion.
 
-This gives us several interesting questions to explore:
-
-- What happens when the cursor moves rapidly between two distant points?
-- Should the camera follow every movement?
-- How do we prevent unnecessary zoom transitions?
-- How can we reduce jitter caused by noisy input?
-- How do we balance responsiveness and smoothness?
-
 AI can explain interpolation, compare algorithms and generate small simulations to help us understand their behaviour.
 
 But choosing the right movement model is still an engineering and product decision.
@@ -342,7 +405,7 @@ It looks like design work.
 
 Underneath, it is a graphics problem.
 
-Recordly uses **PixiJS** for scene composition. PixiJS is a 2D rendering engine that uses GPU acceleration.
+Recordly uses PixiJS for its graphics rendering.
 
 Think of a final video frame as a collection of independent visual layers:
 
@@ -365,13 +428,13 @@ Each layer can have its own position, scale and transformation.
 
 Want to zoom into the recording while keeping the background unchanged? Transform the recording layer.
 
-Want the cursor to remain independent? Render it as another layer.
+Want the cursor to remain independent? Render it as another visual element.
 
-Want annotations? Add another visual element.
+Want annotations? Add another layer.
 
-<escape><img src="https://framerusercontent.com/images/Gqd2w7hVjuy6XTPnbsMXR3narU.png?height=1076&width=1714" alt="Recordly video editor interface" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
+<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/05-editor.gif" alt="Recordly editor showing timeline, scene settings and video composition" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
 
-Why use the GPU?
+Why use GPU acceleration?
 
 Because rendering visual transformations repeatedly can become expensive. GPU-based composition is designed to handle graphics workloads efficiently.
 
@@ -383,11 +446,7 @@ However, GPU acceleration introduces its own challenges:
 - Frame synchronisation.
 - Consistency between preview and export.
 
-One of the most important requirements is that the exported video should look like the preview.
-
-Otherwise, the user edits one video and receives another.
-
-**How AI can help us here**
+This is another excellent opportunity for AI-assisted learning.
 
 Ask AI to compare DOM rendering, Canvas, WebGL and GPU-based scene composition.
 
@@ -435,7 +494,7 @@ These are separate operations.
 
 Recordly supports MP4 and GIF export.
 
-Technologies such as WebCodecs, media muxers and FFmpeg are useful to understand when studying modern media-processing workflows.
+Its release notes also document improvements to export reliability, including fixes for MP4 exports that previously stalled or dropped audio.
 
 There is one distinction worth remembering:
 
@@ -447,77 +506,266 @@ Encoding determines how that frame becomes part of a compressed media stream.
 
 Then comes audio synchronisation and packaging.
 
-Some useful questions to investigate with AI:
+From a security perspective, there is another important stage: the final file.
 
-- What is the difference between a codec and a container?
-- Why does frame rate matter?
-- How does video compression work?
-- What is muxing?
-- Why can audio and video become unsynchronised?
-- What is the difference between a hardware and software encoder?
+Before sharing, we should consider:
 
-These are fundamental concepts in media engineering.
+- Does the recording contain credentials?
+- Are personal details visible?
+- Are confidential documents displayed?
+- Does the audio contain private conversations?
+- Are there any unintended disclosures?
 
-A beautiful preview is useless if the exported video has missing audio, inconsistent timing or visual glitches.
+The export pipeline is not merely about producing a playable video.
 
-## 8. Project Files and Non-Destructive Editing
+It is also the last opportunity to review what information leaves the machine.
 
-Suppose you record a ten-minute tutorial.
+## 8. Privacy Engineering: The Most Interesting Part of Recordly
 
-You trim a few seconds, add zoom effects, change the cursor and place annotations.
+This is where I think the project becomes particularly relevant to anyone studying Network Security.
 
-Should every edit permanently modify the original recording?
+I went through Recordly's official privacy policy, and it provides some interesting insight into how the application separates local recording from cloud publishing.
 
-That would be inconvenient.
+### Local processing
 
-Recordly uses a project-based workflow in which the source media and editing state can be preserved for later work.
+According to the privacy policy, recordings and editable projects are processed on the user's device.
 
-Conceptually:
+They can contain:
+
+- Screen or window video.
+- Microphone and system audio.
+- Webcam footage.
+- Captions.
+- Cursor positions and click timing.
+
+Importantly, recording or editing does not automatically publish a recording.
+
+Cloud publishing sends the media the user chooses to share. Raw project files and local cursor records are not automatically uploaded as part of publishing an exported recording.
+
+This is an important distinction.
+
+Consider two different architectures:
 
 ```text
-          ORIGINAL RECORDING
-                  |
-         +--------+--------+
-         |                 |
-         v                 v
-     SOURCE MEDIA      PROJECT STATE
-                            |
-                    Timeline / Zoom
-                    Trims / Annotations
-                    Audio / Effects
-                            |
-                            v
-                     SCENE RENDERER
-                            |
-                            v
-                       FINAL VIDEO
+         LOCAL-FIRST MODEL
+
+       USER'S COMPUTER
+              |
+              v
+       RECORDING + EDITING
+              |
+              v
+         LOCAL EXPORT
+              |
+              v
+       OPTIONAL UPLOAD
 ```
 
-This is the principle of non-destructive editing.
+```text
+        CLOUD-DEPENDENT MODEL
 
-The source recording remains the original material. The project describes how it should be presented.
+       USER'S COMPUTER
+              |
+              v
+         RECORDING
+              |
+              v
+       CLOUD PROCESSING
+              |
+              v
+          EDITING
+              |
+              v
+          EXPORT
+```
 
-The advantage is flexibility. You can revisit your work and change your decisions.
+The first architecture can reduce unnecessary exposure of raw recordings.
 
-The trade-off is that the project depends on its source media remaining accessible.
+However, local processing does not automatically make an application secure.
 
-Move or delete the original recording, and the editor may no longer be able to resolve the footage.
+We still need to consider local file permissions, credential storage, update integrity and the security of external services.
 
-This brings us to an important software engineering concept: persistence and dependency management.
+### On-device transcription
 
-AI can help us investigate questions such as:
+Recordly downloads its speech model on first use and generates captions on the device.
 
-- How should project state be serialised?
-- How should missing media be handled?
-- How can project versions remain compatible?
-- Which information should be persisted?
-- Which values can be derived during rendering?
+This is an interesting design choice because speech processing does not necessarily require sending every recording to an external transcription service.
 
-These questions are relevant far beyond video editors. They apply to design tools, IDEs, CAD software and almost every application that preserves complex user work.
+Local processing can reduce unnecessary data exposure.
 
-## 9. How I Would Use AI to Explore and Understand Recordly
+But we should still ask:
 
-Now that we have examined the architecture, let's discuss the actual workflow.
+- Where is the model downloaded from?
+- How is its integrity maintained?
+- Where are generated transcripts stored?
+- Are transcripts included in exported or shared content?
+- Which application components can access them?
+
+These are the kinds of questions a security-conscious engineer should ask.
+
+## 9. Redaction: Can We Automatically Prevent Information Leakage?
+
+Imagine recording a software tutorial that accidentally displays an email address or a phone number.
+
+What happens when that recording is published?
+
+Recordly has a feature called **Redact**.
+
+Its documentation describes a feature that scans recordings on macOS for:
+
+- Email addresses.
+- Phone numbers.
+- Faces.
+- Text.
+
+Users can review detected information and apply masks.
+
+<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/01-automatic-zooms.gif" alt="Recordly automatic zoom demonstration" loading="lazy" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
+
+This is an interesting example of privacy engineering.
+
+But there is an important warning in the project's documentation:
+
+Automatic detection can miss details.
+
+Newly visible areas may also need another scan after changing the crop.
+
+This gives us a useful security lesson.
+
+**Automated detection is a security control, not a guarantee of security.**
+
+A false negative can expose information that the user believed was hidden.
+
+A responsible workflow should include manual review, especially when recordings contain confidential information.
+
+I would also distinguish between two concepts:
+
+- **Detection:** Finding potentially sensitive information.
+- **Redaction:** Actually hiding that information in the resulting media.
+
+Detecting an email address does not protect it until the mask is correctly applied and the exported result is checked.
+
+This is precisely why security engineering requires verification.
+
+## 10. Cloud Sharing: Convenience Introduces a New Trust Boundary
+
+Recordly 2.0 introduced cloud sharing.
+
+Users can publish a recording, create a share link and allow viewers to leave comments or reactions at particular moments.
+
+<escape><img src="https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/bento/06-share-link.gif" alt="Recordly publishing a video and creating a share link" loading="lazy" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain;margin:28px auto 10px;border-radius:10px;" /></escape>
+
+This makes collaboration easier.
+
+But every time information moves from a local machine to an external service, the security boundary changes.
+
+```text
+       LOCAL COMPUTER
+             |
+             v
+        VIDEO EXPORT
+             |
+             v
+        UPLOAD SERVICE
+             |
+             v
+         SHARE LINK
+             |
+       +-----+------+
+       |            |
+       v            v
+    VIEWER A     VIEWER B
+```
+
+I found some particularly important details in Recordly's privacy policy.
+
+**1. Standard sharing links**
+
+Anyone who obtains a standard sharing link can open it, including someone to whom it is forwarded.
+
+Password protection is available, but a link should not be mistaken for a private account login.
+
+**2. Encryption**
+
+Recordly states that hosted recordings are stored without end-to-end encryption.
+
+This distinction matters.
+
+Encryption in transit and encryption at rest are different from end-to-end encryption.
+
+With end-to-end encryption, the service provider should not be able to decrypt the content through its ordinary service-side access.
+
+Without it, we should not assume that only the sender and intended recipient can access the media.
+
+**3. Data retention**
+
+The privacy policy documents different retention periods for free and paid hosted recordings.
+
+Free hosted recordings normally expire after seven days. Paid retention depends on the subscription status.
+
+**4. Third-party services**
+
+Recordly uses external providers for functions such as authentication, cloud storage, payments and website analytics.
+
+These integrations introduce additional data-processing relationships and trust boundaries.
+
+This gives us several questions to investigate:
+
+- Can the owner revoke access?
+- What happens when a recording is deleted?
+- Can a recipient download or redistribute it?
+- Which service providers process the uploaded content?
+- Where is the data stored?
+- What happens to cached copies?
+
+A proper security review should examine the actual authentication and authorisation mechanisms.
+
+**I would never assume that a link is private merely because it is difficult to guess.**
+
+## 11. Threat Modelling Recordly
+
+Now let's put our Network Security thinking into practice.
+
+Threat modelling is the process of identifying valuable assets, possible attackers, trust boundaries and potential security failures.
+
+We can begin with a simple table.
+
+| Asset | Possible threat | Security consideration |
+|---|---|---|
+| Screen recordings | Accidental disclosure | Data minimisation and redaction |
+| Audio recordings | Private conversation exposure | Recording permissions and review |
+| Local project files | Unauthorised access | File-system permissions |
+| Share links | Unintended access | Authentication and password protection |
+| Cursor telemetry | Behavioural exposure | Retention and access control |
+| IPC communication | Privilege escalation | Sender and input validation |
+| Cloud recordings | Unauthorised access | Encryption and access controls |
+| Authentication tokens | Session compromise | Secure credential storage |
+
+This is only an initial threat model, not a claim that these vulnerabilities exist in Recordly.
+
+The distinction is important.
+
+Identifying an attack surface does not prove that an application is vulnerable.
+
+For example, the existence of IPC communication is not itself a vulnerability. Poorly validated or excessively privileged IPC communication can become one.
+
+Likewise, cloud sharing is not inherently insecure. Its security depends on the actual implementation of authentication, authorisation, storage and encryption.
+
+This is where I would use AI as a research assistant.
+
+I would ask:
+
+"Create a threat model for this Electron application. Identify its sensitive assets, trust boundaries, external communication paths and possible attack surfaces. Separate confirmed implementation details from hypothetical risks."
+
+Then I would investigate each claim in the source code.
+
+The goal is not to manufacture a vulnerability report.
+
+The goal is to understand the security assumptions on which the application depends.
+
+## 12. How I Would Use AI to Explore and Understand Recordly
+
+Now that we have examined the architecture and security considerations, let's discuss the actual workflow.
 
 I would divide AI-assisted exploration into five stages.
 
@@ -541,7 +789,7 @@ Then inspect the files yourself.
 
 ### Stage 3: Understand unfamiliar technologies
 
-Suppose you encounter PixiJS or ScreenCaptureKit for the first time.
+Suppose you encounter PixiJS or Electron IPC for the first time.
 
 Ask:
 
@@ -549,15 +797,26 @@ Ask:
 
 You can then explore official documentation and build a small independent experiment.
 
-### Stage 4: Investigate failure scenarios
+### Stage 4: Perform a security review
 
-This is where AI becomes particularly useful.
+This is where I would use AI differently.
 
 Ask:
 
-"What could go wrong in this architecture? Consider synchronisation, resource management, process failures, operating-system permissions and missing source media."
+"Create a threat model for this application. Identify its sensitive assets, trust boundaries, external communication paths and potential attack surfaces. Separate confirmed implementation details from hypothetical risks."
 
-Do not simply accept the suggestions. Try to reproduce relevant scenarios.
+Follow it with focused questions:
+
+- Are privileged Electron APIs exposed to the renderer?
+- Are IPC requests validated?
+- How are local files and paths handled?
+- What data is uploaded when a user publishes a video?
+- How are authentication tokens stored?
+- Can sensitive information survive in exported media?
+
+Do not accept a vulnerability claim merely because an AI model produces a convincing explanation.
+
+Trace the relevant code, understand the execution path and reproduce the issue where possible.
 
 ### Stage 5: Verify the implementation
 
@@ -569,7 +828,7 @@ A useful rule is:
 
 **Every important AI-generated explanation should lead you towards something you can verify.**
 
-## 10. What AI Can Accelerate—and What an Engineer Must Still Understand
+## 13. What AI Can Accelerate—and What an Engineer Must Still Understand
 
 The interesting thing about Recordly is that it brings several engineering disciplines together.
 
@@ -581,7 +840,9 @@ The interesting thing about Recordly is that it brings several engineering disci
 | Mathematics | Interpolation and motion modelling |
 | Graphics programming | GPU rendering and compositing |
 | Media engineering | Encoding and export |
-| Software architecture | Persistence and component boundaries |
+| Network Security | Trust boundaries and access control |
+| Privacy engineering | Data minimisation and redaction |
+| Cloud architecture | Sharing, storage and retention |
 
 AI can help you understand each of these subjects faster.
 
@@ -593,10 +854,11 @@ Consider these situations:
 
 - The cursor drifts out of synchronisation. Do you know where to investigate?
 - The export differs from the preview. Can you isolate rendering from encoding?
-- A native capture API behaves differently after an operating-system update. Can you identify the failing abstraction?
-- A project loses access to its source media. Do you understand its dependencies?
+- A recording exposes an API key. Can you identify where the data should have been protected?
+- An IPC request reaches a privileged operation. Do you know how to validate its origin and parameters?
+- A shared recording becomes accessible to an unintended viewer. Can you identify which access-control assumption failed?
 
-These are engineering problems.
+These are engineering and security problems.
 
 AI can suggest answers. Your understanding determines whether those answers are appropriate.
 
@@ -606,39 +868,50 @@ And this is where I believe the real opportunity lies.
 
 We should not compete with AI at typing code. We should learn to use it to investigate more deeply, experiment more frequently and understand systems that might otherwise take considerably longer to explore.
 
-## 11. Further Reading and Exploration
+## 14. Further Reading and Exploration
 
 For anyone interested in exploring the technologies discussed in this article, here are some useful starting points.
 
 | Resource | What to explore |
 |---|---|
-| [Recordly GitHub](https://github.com/webadderallorg/recordly) | Application architecture and implementation |
-| [Electron Documentation](https://www.electronjs.org/docs/latest/) | Main process, renderer and IPC |
+| [Recordly GitHub](https://github.com/webadderallorg/Recordly) | Application architecture and implementation |
+| [Recordly README](https://github.com/webadderallorg/Recordly/blob/main/README.md) | Features and workflows |
+| [Recordly Releases](https://github.com/webadderallorg/Recordly/releases) | Engineering changes and security-related fixes |
+| [Recordly Privacy Policy](https://recordly.dev/privacy) | Data handling, cloud sharing and retention |
+| [Electron Security Guide](https://www.electronjs.org/docs/latest/tutorial/security) | Secure Electron applications |
+| [Electron IPC](https://www.electronjs.org/docs/latest/tutorial/ipc) | Main and renderer communication |
 | [PixiJS Documentation](https://pixijs.com/) | GPU-accelerated 2D rendering |
-| [Apple ScreenCaptureKit](https://developer.apple.com/documentation/screencapturekit) | Native macOS screen capture |
-| [Microsoft Windows Graphics Capture](https://learn.microsoft.com/en-us/windows/uwp/audio-video-camera/screen-capture) | Windows screen capture |
-| [WebCodecs API](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) | Browser media encoding and decoding |
-| [FFmpeg Documentation](https://ffmpeg.org/documentation.html) | Audio and video processing |
+| [OWASP Threat Modeling](https://owasp.org/www-community/Threat_Modeling) | Identifying threats and trust boundaries |
+| [OWASP Top 10](https://owasp.org/www-project-top-ten/) | Common application security risks |
+| [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) | Security risks in AI applications |
 
 I would also recommend opening the repository and following one feature from beginning to end rather than attempting to understand every module at once.
 
 That is a much more productive way to study a large software project.
 
-## 12. What I Take Away From This
+## 15. What I Take Away From This
 
 I started this exploration with a simple question: how can we use AI more efficiently as software engineers?
 
-Recordly gave me a useful way to think about the answer.
+Recordly gave me a much broader way to think about the answer.
 
 A screen recorder is not merely a button that captures pixels. It is a system that interacts with the operating system, collects independent streams of information, manages editing state, composes graphics and reconstructs a final media experience.
 
-Understanding such a system requires more than knowing how to generate code.
+But it is also a system that handles sensitive information.
 
-It requires curiosity about the layers underneath the interface.
+It must consider permissions, local data, cloud uploads, sharing, access control and the consequences of exposing information unintentionally.
+
+This is what makes studying real-world repositories so valuable.
+
+You begin with a seemingly ordinary application and gradually uncover operating systems, graphics programming, media engineering, application architecture and security.
 
 I believe this is where students and aspiring software engineers should redirect some of their attention.
 
-Instead of collecting another hundred AI-generated projects, pick a real open-source application. Understand its architecture. Follow its data flow. Investigate its design decisions. Use AI to explore unfamiliar concepts and challenge your assumptions.
+Instead of collecting another hundred AI-generated projects, pick a real open-source application.
+
+Understand its architecture. Follow its data flow. Investigate its security boundaries. Read its dependencies. Explore its design decisions.
+
+Use AI to explore unfamiliar concepts and challenge your assumptions.
 
 And when AI gives you an answer, verify it.
 
