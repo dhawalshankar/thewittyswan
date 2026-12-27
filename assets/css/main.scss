@@ -519,6 +519,13 @@ pre code {
   height: auto;
 }
 
+.post-content .katex-display {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* Blockquote */
 blockquote {
   margin: 1.75rem 0;
