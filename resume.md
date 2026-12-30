@@ -1,6 +1,7 @@
 ---
 layout: null
 permalink: /resume
+sitemap: false
 ---
 <!DOCTYPE html>
 <html lang="en">
