@@ -30,7 +30,7 @@ jobs:
           required_items = [
               (
                   "rights agreement",
-                  r"-\s*\[[xX]\]\s+I understand this repository requires a separate written rights agreement with the maintainer before third-party code or content is merged",
+                  r"-\s*\[[xX]\]\s+By submitting this pull request, I agree that my contribution is licensed exclusively and irrevocably to Dhawal Shukla \(`@dhawalshankar`\) with full rights to use, modify, publish, distribute, and relicense it as part of this personal portfolio \(no separate written agreement required; see `CONTRIBUTING\.md`\)\.",
               ),
               (
                   "no secrets or personal data",

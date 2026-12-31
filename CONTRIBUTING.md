@@ -20,9 +20,16 @@ requests.
 
 ## Rights for contributions
 
-The existing site and its code remain the property of Dhawal Shukla. A pull
-request by itself does not transfer copyright. Before any third-party code or
-content is merged, the contributor and maintainer must separately agree in
-writing on an assignment of the necessary rights to the maintainer. Contact the
-maintainer before submitting code if you are not willing to make that
-agreement.
+The existing site and its code remain the property of Dhawal Shukla
+(`@dhawalshankar`). No separate written agreement is required to contribute.
+
+By submitting a pull request to this repository, you confirm that the
+contribution is your own work (or that you have the right to submit it) and you
+agree to grant Dhawal Shukla (`@dhawalshankar`) a perpetual, irrevocable,
+worldwide, royalty-free, exclusive, transferable, and sublicensable license to
+use, modify, publish, distribute, display, and relicense your contribution as
+part of this personal portfolio and under the repository's terms (and to assign
+any transferable rights in the contribution to Dhawal Shukla to the extent
+permitted by applicable law).
+
+Please do not submit a pull request if you do not agree to these terms.

@@ -10,7 +10,7 @@ Describe the change and its motivation.
 
 ## Contribution rights
 
-> Required for all pull requests. Both items are pre-checked on purpose — unchecking or removing either item will fail the PR checklist check. (GitHub does not support truly locked/greyed-out checkboxes in PR templates.)
+> Mandatory for all pull requests. These boxes are pre-checked on purpose — submitting a PR means you accept these terms, and unchecking or removing either item will fail the `contribution-rights` check. *(GitHub Markdown does not support truly locked/greyed-out checkboxes.)*
 
-- [x] I understand this repository requires a separate written rights agreement with the maintainer before third-party code or content is merged (see `CONTRIBUTING.md`).
+- [x] By submitting this pull request, I agree that my contribution is licensed exclusively and irrevocably to Dhawal Shukla (`@dhawalshankar`) with full rights to use, modify, publish, distribute, and relicense it as part of this personal portfolio (no separate written agreement required; see `CONTRIBUTING.md`).
 - [x] I confirm this pull request contains no private resume data, credentials, or personal information.
