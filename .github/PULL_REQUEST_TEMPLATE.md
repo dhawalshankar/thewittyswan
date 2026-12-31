@@ -10,5 +10,7 @@ Describe the change and its motivation.
 
 ## Contribution rights
 
-- [ ] I have discussed rights for this contribution with the maintainer and will complete the separate written agreement required before it can be merged.
-- [ ] I have removed private resume data, credentials, and personal information.
+> Required for all pull requests. Both items are pre-checked on purpose — unchecking or removing either item will fail the PR checklist check. (GitHub does not support truly locked/greyed-out checkboxes in PR templates.)
+
+- [x] I understand this repository requires a separate written rights agreement with the maintainer before third-party code or content is merged (see `CONTRIBUTING.md`).
+- [x] I confirm this pull request contains no private resume data, credentials, or personal information.

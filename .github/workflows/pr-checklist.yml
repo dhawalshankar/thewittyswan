@@ -1,0 +1,54 @@
+name: PR Checklist
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checklist-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  contribution-rights:
+    name: contribution-rights
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify required contribution-rights checkboxes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          body = os.environ.get("PR_BODY") or ""
+          required_items = [
+              (
+                  "rights agreement",
+                  r"-\s*\[[xX]\]\s+I understand this repository requires a separate written rights agreement with the maintainer before third-party code or content is merged",
+              ),
+              (
+                  "no secrets or personal data",
+                  r"-\s*\[[xX]\]\s+I confirm this pull request contains no private resume data, credentials, or personal information\.",
+              ),
+          ]
+
+          missing = [
+              label
+              for label, pattern in required_items
+              if not re.search(pattern, body)
+          ]
+          if missing:
+              print(
+                  "::error::Required contribution-rights checkbox(es) must remain checked: "
+                  + ", ".join(missing)
+              )
+              sys.exit(1)
+
+          print("All required contribution-rights checkboxes are checked.")
+          PY
