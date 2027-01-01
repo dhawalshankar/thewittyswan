@@ -2,9 +2,9 @@
   "meta": {
     "website": "https://thewittyswan.space",
     "terminal": "https://thewittyswan.space/terminal",
-    "portfolio_version": "1.8",
-    "last_updated": "2026-12-10",
-    "resume_version": "2026.12.2"
+    "portfolio_version": "1.9",
+    "last_updated": "2027-01-01",
+    "resume_version": "2027.01.1"
   },
   "profile": {
     "name": "Dhawal Shukla",
@@ -17,7 +17,7 @@
     ],
     "education_short": "B.Tech, Electronics & Communication Engineering • JIIT Noida (2023–2027)",
     "location": "Kanpur, Uttar Pradesh, India",
-    "summary": "Cloud engineer with hands‑on experience deploying GoLab on AWS EC2 and TheWittySwan Terminal on GCP Compute Engine. Skilled in Linux, Bash, Docker, networking, virtualization basics, and CI/CD deployments."
+    "summary": "Cloud engineer with hands-on AWS EC2 and GCP Compute Engine deployments; familiar with Linux, Bash, Docker, networking, virtualization and CI/CD."
   },
   "contact": {
     "email": "dhawalmannu@gmail.com",
@@ -43,7 +43,7 @@
     }
   },
   "resume": {
-    "summary": "Cloud engineer with hands‑on experience deploying GoLab on AWS EC2 and TheWittySwan Terminal on GCP Compute Engine. Skilled in Linux, Bash, Docker, networking, virtualization basics, and CI/CD deployments.",
+    "summary": "Cloud engineer with hands-on AWS EC2 and GCP Compute Engine deployments; familiar with Linux, Bash, Docker, networking, virtualization and CI/CD.",
     "pdf_url": "https://thewittyswan.space/resume"
   },
   "education": [
@@ -51,7 +51,7 @@
       "degree": "B.Tech (ECE)",
       "institute": "Jaypee Institute of Information Technology – Noida",
       "duration": "2023 – 2027",
-      "details": "7.37 CGPA"
+      "details": "7.45 CGPA"
     },
     {
       "degree": "12th",
@@ -72,13 +72,14 @@
       "company": "VartaLang",
       "location": "Remote",
       "duration": "Feb 2026 – Present",
-      "description": "Developed VartaLang’s language exchange and real‑time chat, reaching 70+ sign‑ups and 500+ visitors with Node.js/Express, MongoDB and Socket.IO. Delivered a freemium LMS with 33 languages, instructor onboarding, sales reports, Razorpay, SSO, MongoDB and Neon PostgreSQL. Enabled translation of chat messages for 70+ users using Sarvam Translate and Google Cloud Translation; added Bulbul TTS, read receipts, blocking, reporting and per‑user soft deletion. Added and tested Samvaad, a Sarvam voice assistant that navigates documentation and highlights relevant passages. Scheduled 7‑day job expiry with node‑cron and MongoDB TTL cleanup; retained listings in the admin panel for manual paid extensions. Selected for Sarvam Startup Program; received $1,000 in Microsoft for Startups Azure credits.",
+      "description": "Developed VartaLang’s language exchange and real-time chat, reaching 70+ sign-ups and 500+ visitors with Node.js/Express, MongoDB and Socket.IO. Delivered a freemium LMS with free courses accessed by learners, 33 languages, instructor onboarding, sales reports, Razorpay, SSO, MongoDB and SQL in Neon PostgreSQL. Enabled translation of chat messages for 70+ registered users using Sarvam Translate and Google Cloud Translation; added Bulbul TTS, read receipts, blocking, reporting and per-user soft deletion. Added and tested Samvaad, a Sarvam voice assistant that navigates documentation and highlights relevant passages. Ended manual removal of expired jobs using node-cron and MongoDB TTL; 7-day listings stay in the admin panel for paid extensions. Selected for Sarvam Startup Program; received $1,000 in Microsoft for Startups Azure credits.",
       "highlights": [
-        "Built real‑time chat and language exchange platform with 70+ sign‑ups and 500+ visitors.",
-        "Launched freemium LMS with 33 languages, Razorpay payments, SSO, and Neon PostgreSQL data store.",
-        "Integrated Sarvam Translate, Google Cloud Translation, Bulbul TTS, and Sarvam voice assistant for multilingual support.",
-        "Automated job expiry with node‑cron and MongoDB TTL; retained listings for manual extensions.",
-        "Selected for Sarvam Startup Program; secured $1,000 Microsoft Azure credits."
+        "Developed VartaLang’s language exchange and real-time chat, reaching 70+ sign-ups and 500+ visitors with Node.js/Express, MongoDB and Socket.IO.",
+        "Delivered a freemium LMS with free courses accessed by learners, 33 languages, instructor onboarding, sales reports, Razorpay, SSO, MongoDB and SQL in Neon PostgreSQL.",
+        "Enabled translation of chat messages for 70+ registered users using Sarvam Translate and Google Cloud Translation; added Bulbul TTS, read receipts, blocking, reporting and per-user soft deletion.",
+        "Added and tested Samvaad, a Sarvam voice assistant that navigates documentation and highlights relevant passages.",
+        "Ended manual removal of expired jobs using node-cron and MongoDB TTL; 7-day listings stay in the admin panel for paid extensions.",
+        "Selected for Sarvam Startup Program; received $1,000 in Microsoft for Startups Azure credits."
       ],
       "stack": [
         "Next.js",
@@ -103,11 +104,11 @@
       "company": "Cape Comorin Children School",
       "location": "Kanpur (Hybrid)",
       "duration": "Jun 2026 – Aug 2026",
-      "description": "Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup. Set up Firebase‑verified access and RBAC for student and register workflows, with an admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary. Created staff‑reviewed AI notices using Groq’s Llama API and WeasyPrint PDFs; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds.",
+      "description": "Gathered staff requirements for a search staff used to find student records among 100+ handwritten records extracted with Gemini in about 30 seconds; hosted Next.js, Flask and FastAPI separately, using RapidFuzz search. Implemented Firebase-verified login and RBAC for student and register workflows; staff used their assigned student workflows, with 10+ accounts managed using Turso, Neon PostgreSQL and Cloudinary. Generated notices with Artificial Intelligence using Groq’s Llama API and WeasyPrint PDFs, with 6–20 reviewed and published by staff on the school website; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds.",
       "highlights": [
-        "Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup.",
-        "Implemented Firebase‑verified auth and RBAC for student and register workflows; designed the admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary.",
-        "Created staff‑reviewed AI notices with Groq’s Llama API and WeasyPrint PDFs; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds."
+        "Gathered staff requirements for a search staff used to find student records among 100+ handwritten records extracted with Gemini in about 30 seconds; hosted Next.js, Flask and FastAPI separately, using RapidFuzz search.",
+        "Implemented Firebase-verified login and RBAC for student and register workflows; staff used their assigned student workflows, with 10+ accounts managed using Turso, Neon PostgreSQL and Cloudinary.",
+        "Generated notices with Artificial Intelligence using Groq’s Llama API and WeasyPrint PDFs, with 6–20 reviewed and published by staff on the school website; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds."
       ],
       "stack": [
         "Next.js",
@@ -130,10 +131,10 @@
       "company": "Codingo Forge",
       "location": "Noida (Remote)",
       "duration": "Apr 2026 – Jun 2026",
-      "description": "Dockerized backend services with a 3‑engineer team to resolve environment mismatches; replaced shared credentials with Clerk RBAC for employees, users and super‑admins. Implemented Node.js/Express.js REST APIs with MongoDB for a startup’s local‑business storefront workflows.",
+      "description": "Collaborated with a 3-engineer team to debug Docker environment mismatches, which developers no longer encountered; replaced shared credentials with Clerk RBAC for employees, users and super-admins. Implemented Node.js/Express.js REST APIs with MongoDB; startup team testing verified staff/admin could see project requests, requirements and payment details.",
       "highlights": [
-        "Dockerized backend services with a 3‑engineer team to resolve environment mismatches; configured Clerk RBAC for employees, users, and super‑admins in place of shared credentials.",
-        "Implemented Node.js/Express.js REST APIs with MongoDB for a startup’s local‑business digital‑storefront workflows."
+        "Collaborated with a 3-engineer team to debug Docker environment mismatches, which developers no longer encountered; replaced shared credentials with Clerk RBAC for employees, users and super-admins.",
+        "Implemented Node.js/Express.js REST APIs with MongoDB; startup team testing verified staff/admin could see project requests, requirements and payment details."
       ],
       "stack": [
         "Node.js",
@@ -149,12 +150,11 @@
   "projects": [
     {
       "name": "GoLab - Sandboxed Go Code Execution Playground",
-      "description": "Browser‑to‑container code execution playground for GolangForAll. Isolated compilation and execution in separate Docker containers with no network, non‑root users, resource limits, and cached builds.",
+      "description": "Launched GoLab for 90+ users in GolangForAll’s 80+ member community, with a Next.js/Monaco frontend and an AWS EC2 Go runner. Separated compilation and execution into Docker containers; verified network blocking and CPU or memory limits, and configured non-root users, read-only filesystems and cached compiler builds.",
       "highlights": [
-        "Launched GoLab for 90+ users in GolangForAll’s 80+ member community: Next.js/Monaco frontend, Go runner on AWS EC2.",
-        "Isolated compilation and execution in separate Docker containers with no network, non‑root users and resource limits.",
-        "Used read‑only container root filesystems and cached compiler builds; mounted the runtime workspace read‑only.",
-        "Created GolangForAll’s Docusaurus platform for 200+ users with Go APIs, Neon PostgreSQL and Cloudinary."
+        "Launched GoLab for 90+ users in GolangForAll’s 80+ member community, with a Next.js/Monaco frontend and an AWS EC2 Go runner.",
+        "Separated compilation and execution into Docker containers; verified network blocking and CPU or memory limits, and configured non-root users, read-only filesystems and cached compiler builds.",
+        "Created GolangForAll’s Docusaurus platform, reaching 200+ unique visitors, with Go APIs, Neon PostgreSQL and Cloudinary."
       ],
       "stack": [
         "Next.js",
@@ -168,15 +168,15 @@
       ],
       "link": "https://golab.golangforall.in",
       "github": "",
-      "impact": "Created a live, publicly accessible sandboxed Go execution environment engineered for hostile workloads."
+      "impact": "Launched GoLab for 90+ users in GolangForAll's community, featuring isolated containerized execution."
     },
     {
-      "name": "TheWittySwan Terminal",
-      "description": "Deployed a Jekyll/Decap CMS portfolio on Vercel and a Go/xterm.js terminal on a GCP VM for 400+ users, using public JSON feeds so the site remains independent of the terminal.",
+      "name": "TheWittySwan - Portfolio and Developer Terminal",
+      "description": "Deployed a Jekyll/Decap CMS portfolio on Vercel for 400+ users and a Go/xterm.js terminal used by visitors on a GCP VM; public JSON feeds keep the site independent of the terminal.",
       "highlights": [
-        "Automated GCP VM deployments after successful main‑branch CI using GitHub Actions and health checks, replacing manual SSH and Bash script execution; configured Caddy HTTPS and systemd.",
-        "Applied cybersecurity controls to network tools with an allowlisted dispatcher and private‑address blocking; verified per‑IP rate limiting.",
-        "Automated résumé‑to‑portfolio updates via GitHub Actions, Groq/Gemini after résumé changes; tested a Vaani AI voice assistant."
+        "Automated GCP VM deployments after successful main-branch CI using GitHub Actions and health checks, replacing manual SSH and Bash script execution; configured Caddy HTTPS and systemd.",
+        "Applied cybersecurity controls to network tools with an allowlisted dispatcher and private-address blocking; verified per-IP rate limiting.",
+        "Eliminated manual portfolio project updates with résumé sync via GitHub Actions, Groq/Gemini; tested a Vaani AI voice assistant."
       ],
       "stack": [
         "Go",
@@ -186,41 +186,12 @@
         "GitHub Actions",
         "GCP Compute Engine",
         "Caddy",
-        "Vercel"
+        "Vercel",
+        "Decap CMS"
       ],
       "link": "https://thewittyswan.space",
       "github": "",
-      "impact": "Built a self‑hosted terminal with secure networking and automated cloud deployments, serving 400+ users."
-    },
-    {
-      "name": "VartaLang - Language Exchange and LMS",
-      "description": "Language exchange and learning platform featuring real‑time chat, reciprocal multilingual matching across 33 languages, LMS with Razorpay payment processing, and Sarvam AI Indic translation & TTS integrations.",
-      "highlights": [
-        "Engineered VartaLang microservices with Node.js/Express, MongoDB and Socket.IO for reciprocal matching and real‑time chat; deployed at api.vartalang.in with GitHub Actions checks. Reached 70+ sign‑ups and 500+ visitors.",
-        "Launched learn.vartalang.in with freemium courses in 33 languages, instructor onboarding, sales reports and live Razorpay; implemented SSO between VartaLang and the LMS, with shared MongoDB user accounts and LMS data in Neon PostgreSQL.",
-        "Integrated Sarvam Translate and Bulbul TTS plus Google Cloud translation APIs for multilingual chat; added read receipts, blocking, reporting and per‑user soft deletion.",
-        "Automated 7‑day job‑listing expiry with node‑cron and public expiry checks; retained listings for manual paid extensions in the admin panel before MongoDB TTL cleanup.",
-        "Selected for the Sarvam Startup Program; advanced to RideHack JIIT Round 2 for funding."
-      ],
-      "stack": [
-        "Next.js",
-        "Node.js",
-        "Express.js",
-        "Socket.IO",
-        "MongoDB",
-        "PostgreSQL",
-        "Neon PostgreSQL",
-        "JWT",
-        "Sarvam AI",
-        "Razorpay",
-        "Vercel",
-        "Render",
-        "GitHub Actions",
-        "Node-cron"
-      ],
-      "link": "https://vartalang.in",
-      "github": "",
-      "impact": "Combined language exchange, real‑time messaging, reciprocal matching, and LMS course monetization into a production platform."
+      "impact": "Deployed Jekyll portfolio and Go terminal for 400+ users with automated GCP CI/CD and resume sync."
     }
   ],
   "skills": [
@@ -261,8 +232,9 @@
     "Groq Llama API",
     "RapidFuzz",
     "Cloudinary",
+    "Sarvam AI",
+    "Bulbul TTS",
     "WeasyPrint",
-    "Clerk Auth",
     "Azure",
     "Node-cron",
     "xterm.js",
@@ -271,11 +243,7 @@
     "Docusaurus",
     "Monaco",
     "Vercel",
-    "GitHub Actions",
-    "Caddy",
-    "Render",
-    "Azure",
-    "GCP"
+    "GitHub Actions"
   ],
   "skills_by_category": {
     "languages": [
@@ -315,7 +283,11 @@
       "RapidFuzz",
       "Cloudinary",
       "Sarvam AI",
-      "Bulbul TTS"
+      "Bulbul TTS",
+      "WeasyPrint",
+      "API Integration",
+      "AI/LLM Workflows",
+      "Payment Gateway"
     ],
     "cs_fundamentals": [
       "Computer Networks",
@@ -332,34 +304,31 @@
       "GCP Compute Engine",
       "Render",
       "Bash Scripting",
-      "CI/CD",
-      "Azure",
-      "GitHub Actions"
+      "CI/CD"
     ]
   },
   "achievements": [
     "Google BigCode: Ranked in the top 1,500 using Java (2026)",
     "HirePro HackVega 2.0 (MyCareernet): Round 3 Finalist (2026)",
-    "Adobe Education Summit, Noida: Top 300 of 19,000+ applicants (2026)",
-    "Selected for Sarvam Startup Program; received $1,000 Microsoft Azure credits (2026)",
-    "Advanced to RideHack JIIT Round 2 for funding (2026)"
+    "Adobe Education Summit, Noida: Top 300 of 19,000+ applicants.",
+    "Selected for Sarvam Startup Program; received $1,000 in Microsoft for Startups Azure credits."
   ],
   "timeline": [
     {
       "date": "Feb 2026",
-      "event": "Founded VartaLang"
+      "event": "Founded VartaLang & Software Engineer"
     },
     {
       "date": "Apr 2026",
-      "event": "Internship at Codingo Forge"
+      "event": "Backend Developer Intern at Codingo Forge"
     },
     {
       "date": "Jun 2026",
-      "event": "Internship at Cape Comorin Children School"
+      "event": "IT Operations Support Intern at Cape Comorin Children School"
     },
     {
       "date": "2026",
-      "event": "Selected for Sarvam Startup Program; secured Microsoft Azure credits"
+      "event": "Selected for Sarvam Startup Program"
     }
   ]
 }
