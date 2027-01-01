@@ -246,6 +246,37 @@ def call_gemini_with_resume(api_key: str, resume_text: str, current_portfolio: d
     raise RuntimeError(f"Gemini API request failed after retries. Last error: {last_err}")
 
 
+def preserve_portfolio_collections(updated_portfolio: dict, current_portfolio: dict) -> dict:
+    """Keep existing skills and achievements when an AI response omits them."""
+    for key in ("skills", "achievements"):
+        updated_items = updated_portfolio.get(key)
+        current_items = current_portfolio.get(key)
+        if (
+            (not isinstance(updated_items, list) or not updated_items)
+            and isinstance(current_items, list)
+            and current_items
+        ):
+            updated_portfolio[key] = current_items
+
+    updated_categories = updated_portfolio.get("skills_by_category")
+    current_categories = current_portfolio.get("skills_by_category")
+    if not isinstance(updated_categories, dict):
+        updated_categories = {}
+    if isinstance(current_categories, dict):
+        for category, current_skills in current_categories.items():
+            updated_skills = updated_categories.get(category)
+            if (
+                (not isinstance(updated_skills, list) or not updated_skills)
+                and isinstance(current_skills, list)
+                and current_skills
+            ):
+                updated_categories[category] = current_skills
+    if updated_categories or isinstance(current_categories, dict):
+        updated_portfolio["skills_by_category"] = updated_categories
+
+    return updated_portfolio
+
+
 def update_portfolio_with_fallback(
     pdf_bytes: bytes,
     current_portfolio: dict,
@@ -261,7 +292,10 @@ def update_portfolio_with_fallback(
 
     if groq_api_key:
         try:
-            return call_groq_with_resume(groq_api_key, resume_text, current_portfolio)
+            updated_portfolio = call_groq_with_resume(
+                groq_api_key, resume_text, current_portfolio
+            )
+            return preserve_portfolio_collections(updated_portfolio, current_portfolio)
         except RuntimeError as exc:
             errors.append(f"Groq: {exc}")
             if gemini_api_key:
@@ -271,7 +305,10 @@ def update_portfolio_with_fallback(
         try:
             if not groq_api_key:
                 print("GROQ_API_KEY is not set; using Gemini.", file=sys.stderr)
-            return call_gemini_with_resume(gemini_api_key, resume_text, current_portfolio)
+            updated_portfolio = call_gemini_with_resume(
+                gemini_api_key, resume_text, current_portfolio
+            )
+            return preserve_portfolio_collections(updated_portfolio, current_portfolio)
         except RuntimeError as exc:
             errors.append(f"Gemini: {exc}")
 
@@ -372,11 +409,13 @@ def render_projects_markdown(portfolio: dict) -> str:
     }
 
     skills_by_cat = portfolio.get("skills_by_category", {})
+    rendered_skill_category = False
     if skills_by_cat:
         for cat_key, cat_label in cat_map.items():
             if cat_key in skills_by_cat and skills_by_cat[cat_key]:
                 lines.append(f"- **{cat_label}:** {' · '.join(skills_by_cat[cat_key])}")
-    else:
+                rendered_skill_category = True
+    if not rendered_skill_category:
         all_skills = portfolio.get("skills", [])
         if all_skills:
             lines.append(f"- **Skills:** {' · '.join(all_skills)}")

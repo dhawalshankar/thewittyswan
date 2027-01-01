@@ -61,6 +61,32 @@ class PortfolioFallbackTests(unittest.TestCase):
         self.assertIn("- Winner, Hackathon", rendered)
         self.assertIn("- **Certification:** Completed (2026)", rendered)
 
+    def test_preserves_existing_skills_and_achievements_when_response_empties_them(self):
+        current = {
+            "skills": ["Go"],
+            "skills_by_category": {"languages": ["Go"], "databases": ["PostgreSQL"]},
+            "achievements": ["Hackathon finalist"]
+        }
+        updated = {
+            "skills": [],
+            "skills_by_category": {"languages": [], "databases": []},
+            "achievements": []
+        }
+
+        result = sync_resume.preserve_portfolio_collections(updated, current)
+
+        self.assertEqual(result["skills"], ["Go"])
+        self.assertEqual(result["skills_by_category"], current["skills_by_category"])
+        self.assertEqual(result["achievements"], ["Hackathon finalist"])
+
+    def test_render_projects_markdown_falls_back_to_flat_skills(self):
+        rendered = sync_resume.render_projects_markdown({
+            "skills": ["Go", "PostgreSQL"],
+            "skills_by_category": {"languages": []}
+        })
+
+        self.assertIn("- **Skills:** Go · PostgreSQL", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
