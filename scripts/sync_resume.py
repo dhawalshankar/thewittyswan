@@ -246,35 +246,24 @@ def call_gemini_with_resume(api_key: str, resume_text: str, current_portfolio: d
     raise RuntimeError(f"Gemini API request failed after retries. Last error: {last_err}")
 
 
-def preserve_portfolio_collections(updated_portfolio: dict, current_portfolio: dict) -> dict:
-    """Keep existing skills and achievements when an AI response omits them."""
-    for key in ("skills", "achievements"):
-        updated_items = updated_portfolio.get(key)
-        current_items = current_portfolio.get(key)
-        if (
-            (not isinstance(updated_items, list) or not updated_items)
-            and isinstance(current_items, list)
-            and current_items
-        ):
-            updated_portfolio[key] = current_items
+def preserve_existing_portfolio_data(updated, current):
+    """Fill omitted or emptied AI response fields from the existing portfolio."""
+    if isinstance(current, dict):
+        if not isinstance(updated, dict):
+            return current
+        for key, current_value in current.items():
+            if key not in updated:
+                updated[key] = current_value
+            else:
+                updated[key] = preserve_existing_portfolio_data(
+                    updated[key], current_value
+                )
+        return updated
 
-    updated_categories = updated_portfolio.get("skills_by_category")
-    current_categories = current_portfolio.get("skills_by_category")
-    if not isinstance(updated_categories, dict):
-        updated_categories = {}
-    if isinstance(current_categories, dict):
-        for category, current_skills in current_categories.items():
-            updated_skills = updated_categories.get(category)
-            if (
-                (not isinstance(updated_skills, list) or not updated_skills)
-                and isinstance(current_skills, list)
-                and current_skills
-            ):
-                updated_categories[category] = current_skills
-    if updated_categories or isinstance(current_categories, dict):
-        updated_portfolio["skills_by_category"] = updated_categories
+    if isinstance(current, list):
+        return updated if isinstance(updated, list) and updated else current
 
-    return updated_portfolio
+    return updated
 
 
 def update_portfolio_with_fallback(
@@ -295,7 +284,7 @@ def update_portfolio_with_fallback(
             updated_portfolio = call_groq_with_resume(
                 groq_api_key, resume_text, current_portfolio
             )
-            return preserve_portfolio_collections(updated_portfolio, current_portfolio)
+            return preserve_existing_portfolio_data(updated_portfolio, current_portfolio)
         except RuntimeError as exc:
             errors.append(f"Groq: {exc}")
             if gemini_api_key:
@@ -308,7 +297,7 @@ def update_portfolio_with_fallback(
             updated_portfolio = call_gemini_with_resume(
                 gemini_api_key, resume_text, current_portfolio
             )
-            return preserve_portfolio_collections(updated_portfolio, current_portfolio)
+            return preserve_existing_portfolio_data(updated_portfolio, current_portfolio)
         except RuntimeError as exc:
             errors.append(f"Gemini: {exc}")
 

@@ -15,7 +15,7 @@ class PortfolioFallbackTests(unittest.TestCase):
             b"pdf", {"existing": True}, "groq-key", "gemini-key"
         )
 
-        self.assertEqual(result, {"provider": "gemini"})
+        self.assertEqual(result, {"provider": "gemini", "existing": True})
         groq_call.assert_called_once_with("groq-key", "resume text", {"existing": True})
         gemini_call.assert_called_once_with("gemini-key", "resume text", {"existing": True})
 
@@ -27,7 +27,7 @@ class PortfolioFallbackTests(unittest.TestCase):
             b"pdf", {"existing": True}, "groq-key", "gemini-key"
         )
 
-        self.assertEqual(result, {"provider": "groq"})
+        self.assertEqual(result, {"provider": "groq", "existing": True})
         gemini_call.assert_not_called()
 
     @patch.object(sync_resume.urllib.request, "urlopen")
@@ -61,11 +61,12 @@ class PortfolioFallbackTests(unittest.TestCase):
         self.assertIn("- Winner, Hackathon", rendered)
         self.assertIn("- **Certification:** Completed (2026)", rendered)
 
-    def test_preserves_existing_skills_and_achievements_when_response_empties_them(self):
+    def test_preserves_existing_data_when_response_omits_or_empties_fields(self):
         current = {
             "skills": ["Go"],
             "skills_by_category": {"languages": ["Go"], "databases": ["PostgreSQL"]},
-            "achievements": ["Hackathon finalist"]
+            "achievements": ["Hackathon finalist"],
+            "projects": [{"name": "Existing project"}]
         }
         updated = {
             "skills": [],
@@ -73,11 +74,12 @@ class PortfolioFallbackTests(unittest.TestCase):
             "achievements": []
         }
 
-        result = sync_resume.preserve_portfolio_collections(updated, current)
+        result = sync_resume.preserve_existing_portfolio_data(updated, current)
 
         self.assertEqual(result["skills"], ["Go"])
         self.assertEqual(result["skills_by_category"], current["skills_by_category"])
         self.assertEqual(result["achievements"], ["Hackathon finalist"])
+        self.assertEqual(result["projects"], current["projects"])
 
     def test_render_projects_markdown_falls_back_to_flat_skills(self):
         rendered = sync_resume.render_projects_markdown({
