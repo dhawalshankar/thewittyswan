@@ -89,6 +89,86 @@ class PortfolioFallbackTests(unittest.TestCase):
 
         self.assertIn("- **Skills:** Go · PostgreSQL", rendered)
 
+    @patch.object(sync_resume.urllib.request, "urlopen")
+    def test_groq_uses_strict_schema_for_current_portfolio(self, urlopen):
+        result = {"profile": {"name": "Dhawal"}, "skills": ["Go"]}
+        urlopen.return_value = io.BytesIO(json.dumps({
+            "choices": [{"message": {"content": json.dumps(result)}}]
+        }).encode())
+
+        updated = sync_resume.call_groq_with_resume(
+            "test-key", "resume text", result
+        )
+
+        self.assertEqual(updated, result)
+        payload = json.loads(urlopen.call_args.args[0].data)
+        self.assertEqual(payload["model"], "openai/gpt-oss-20b")
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 60)
+        response_format = payload["response_format"]
+        self.assertEqual(response_format["type"], "json_schema")
+        json_schema = response_format["json_schema"]
+        self.assertTrue(json_schema["strict"])
+        self.assertEqual(
+            json_schema["schema"]["required"],
+            ["profile", "skills"]
+        )
+        self.assertFalse(json_schema["schema"]["additionalProperties"])
+
+    @patch.object(sync_resume.time, "sleep")
+    @patch.object(sync_resume.urllib.request, "urlopen")
+    def test_groq_retries_json_validation_failures(self, urlopen, _sleep):
+        error = sync_resume.urllib.error.HTTPError(
+            sync_resume.GROQ_API_URL,
+            400,
+            "Bad Request",
+            None,
+            io.BytesIO(json.dumps({
+                "error": {
+                    "code": "json_validate_failed",
+                    "message": "Generated content was not valid JSON.",
+                    "failed_generation": ""
+                }
+            }).encode())
+        )
+        result = {"profile": {"name": "Dhawal"}}
+        success = io.BytesIO(json.dumps({
+            "choices": [{"message": {"content": json.dumps(result)}}]
+        }).encode())
+        urlopen.side_effect = [error, success]
+
+        updated = sync_resume.call_groq_with_resume(
+            "test-key", "resume text", result
+        )
+
+        self.assertEqual(updated, result)
+        self.assertEqual(urlopen.call_count, 2)
+        _sleep.assert_called_once_with(1)
+
+    @patch.object(sync_resume.time, "sleep")
+    @patch.object(sync_resume.urllib.request, "urlopen")
+    def test_groq_retries_are_bounded(self, urlopen, sleep):
+        def make_error():
+            return sync_resume.urllib.error.HTTPError(
+                sync_resume.GROQ_API_URL,
+                400,
+                "Bad Request",
+                None,
+                io.BytesIO(json.dumps({
+                    "error": {
+                        "code": "json_validate_failed",
+                        "message": "Invalid JSON"
+                    }
+                }).encode())
+            )
+
+        urlopen.side_effect = [make_error(), make_error(), make_error()]
+
+        with self.assertRaisesRegex(RuntimeError, "after 3 attempt\\(s\\)"):
+            sync_resume.call_groq_with_resume("test-key", "resume text", {"skills": ["Go"]})
+
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 2])
+
 
 if __name__ == "__main__":
     unittest.main()

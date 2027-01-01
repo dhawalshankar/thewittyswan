@@ -139,6 +139,44 @@ CURRENT PORTFOLIO.JSON:
     return prompt
 
 
+def build_json_schema(value):
+    """Build a strict JSON schema from the current portfolio structure."""
+    if isinstance(value, dict):
+        return {
+            "type": "object",
+            "properties": {
+                key: build_json_schema(item) for key, item in value.items()
+            },
+            "required": list(value),
+            "additionalProperties": False
+        }
+
+    if isinstance(value, list):
+        item_schemas = []
+        for item in value:
+            schema = build_json_schema(item)
+            if schema not in item_schemas:
+                item_schemas.append(schema)
+        if not item_schemas:
+            item_schemas = [{"type": "string"}]
+        items_schema = (
+            item_schemas[0]
+            if len(item_schemas) == 1
+            else {"anyOf": item_schemas}
+        )
+        return {"type": "array", "items": items_schema}
+
+    if isinstance(value, bool):
+        return {"type": "boolean"}
+    if isinstance(value, int):
+        return {"type": "integer"}
+    if isinstance(value, float):
+        return {"type": "number"}
+    if value is None:
+        return {"type": "null"}
+    return {"type": "string"}
+
+
 def call_groq_with_resume(api_key: str, resume_text: str, current_portfolio: dict) -> dict:
     """Send extracted resume text and portfolio JSON to Groq's chat API."""
     prompt = build_portfolio_prompt(resume_text, current_portfolio)
@@ -148,7 +186,14 @@ def call_groq_with_resume(api_key: str, resume_text: str, current_portfolio: dic
             {"role": "system", "content": "Update the portfolio JSON using only the supplied resume and current portfolio."},
             {"role": "user", "content": prompt}
         ],
-        "response_format": {"type": "json_object"},
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "portfolio_update",
+                "strict": True,
+                "schema": build_json_schema(current_portfolio)
+            }
+        },
         "temperature": 0.1,
         "max_completion_tokens": 16000
     }
@@ -177,8 +222,24 @@ def call_groq_with_resume(api_key: str, resume_text: str, current_portfolio: dic
             return result
         except urllib.error.HTTPError as exc:
             response_body = exc.read().decode("utf-8", errors="replace")
-            last_err = f"HTTP {exc.code}: {response_body[:500]}"
-            if exc.code not in (429, 500, 502, 503, 504):
+            try:
+                response_json = json.loads(response_body)
+            except json.JSONDecodeError:
+                response_json = {}
+            provider_error = response_json.get("error", {})
+            if not isinstance(provider_error, dict):
+                provider_error = {}
+            error_code = provider_error.get("code")
+            error_message = provider_error.get("message", "")
+            last_err = f"HTTP {exc.code}"
+            if error_code:
+                last_err += f" ({error_code})"
+            if error_message:
+                last_err += f": {error_message[:300]}"
+
+            retryable = exc.code in (429, 500, 502, 503, 504)
+            retryable = retryable or error_code == "json_validate_failed"
+            if not retryable:
                 break
             if attempt < 2:
                 time.sleep(2 ** attempt)
@@ -190,7 +251,9 @@ def call_groq_with_resume(api_key: str, resume_text: str, current_portfolio: dic
             last_err = exc
             break
 
-    raise RuntimeError(f"Groq API request failed after retries. Last error: {last_err}")
+    raise RuntimeError(
+        f"Groq API request failed after {attempt + 1} attempt(s). Last error: {last_err}"
+    )
 
 
 def call_gemini_with_resume(api_key: str, resume_text: str, current_portfolio: dict) -> dict:
