@@ -2,9 +2,9 @@
   "meta": {
     "website": "https://thewittyswan.space",
     "terminal": "https://thewittyswan.space/terminal",
-    "portfolio_version": "1.8",
-    "last_updated": "2026-12-10",
-    "resume_version": "2026.12.2"
+    "portfolio_version": "1.9",
+    "last_updated": "2027-01-01",
+    "resume_version": "2027.01.1"
   },
   "profile": {
     "name": "Dhawal Shukla",
@@ -17,7 +17,7 @@
     ],
     "education_short": "B.Tech, Electronics & Communication Engineering • JIIT Noida (2023–2027)",
     "location": "Kanpur, Uttar Pradesh, India",
-    "summary": "Cloud engineer with hands‑on experience deploying GoLab on AWS EC2 and TheWittySwan Terminal on GCP Compute Engine. Skilled in Linux, Bash, Docker, networking, virtualization basics, and CI/CD deployments."
+    "summary": "Cloud engineer with hands‑on AWS EC2 and GCP Compute Engine deployments; familiar with Linux, Bash, Docker, networking, virtualization and CI/CD."
   },
   "contact": {
     "email": "dhawalmannu@gmail.com",
@@ -43,7 +43,7 @@
     }
   },
   "resume": {
-    "summary": "Cloud engineer with hands‑on experience deploying GoLab on AWS EC2 and TheWittySwan Terminal on GCP Compute Engine. Skilled in Linux, Bash, Docker, networking, virtualization basics, and CI/CD deployments.",
+    "summary": "Cloud engineer with hands‑on AWS EC2 and GCP Compute Engine deployments; familiar with Linux, Bash, Docker, networking, virtualization and CI/CD.",
     "pdf_url": "https://thewittyswan.space/resume"
   },
   "education": [
@@ -51,7 +51,7 @@
       "degree": "B.Tech (ECE)",
       "institute": "Jaypee Institute of Information Technology – Noida",
       "duration": "2023 – 2027",
-      "details": "7.37 CGPA"
+      "details": "7.45 CGPA"
     },
     {
       "degree": "12th",
@@ -103,7 +103,7 @@
       "company": "Cape Comorin Children School",
       "location": "Kanpur (Hybrid)",
       "duration": "Jun 2026 – Aug 2026",
-      "description": "Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup. Set up Firebase‑verified access and RBAC for student and register workflows, with an admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary. Created staff‑reviewed AI notices using Groq’s Llama API and WeasyPrint PDFs; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds.",
+      "description": "Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup. Implemented Firebase‑verified login and RBAC for student and register workflows, with an admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary. Created staff‑reviewed AI notices using Groq’s Llama API and WeasyPrint PDFs; gated frontend merges on GitHub Actions lint, TypeScript checks and production builds.",
       "highlights": [
         "Delivered a Next.js demo with separately hosted Flask and FastAPI services; used Gemini to extract 100+ handwritten records and RapidFuzz search for about 30‑second lookup.",
         "Implemented Firebase‑verified auth and RBAC for student and register workflows; designed the admin system for 10+ staff accounts using Turso, Neon PostgreSQL, and Cloudinary.",
@@ -271,11 +271,7 @@
     "Docusaurus",
     "Monaco",
     "Vercel",
-    "GitHub Actions",
-    "Caddy",
-    "Render",
-    "Azure",
-    "GCP"
+    "GitHub Actions"
   ],
   "skills_by_category": {
     "languages": [
@@ -334,7 +330,8 @@
       "Bash Scripting",
       "CI/CD",
       "Azure",
-      "GitHub Actions"
+      "GitHub Actions",
+      "Node-cron"
     ]
   },
   "achievements": [
