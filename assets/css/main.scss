@@ -14,6 +14,7 @@
   --tag-bg: #eae5dc;
   --tag-text: #2f2d29;
   --font-serif: "Fraunces", Georgia, serif;
+  --font-serif-devanagari: "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", Mangal, "Lohit Devanagari", "Noto Serif", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -469,7 +470,8 @@ pre code {
 /* Post view */
 .post-title {
   margin-bottom: 0.4rem;
-  line-height: 1.2;
+  line-height: var(--post-title-line-height, 1.2);
+  font-weight: var(--post-title-font-weight, 700);
 }
 
 .post-meta {
@@ -481,6 +483,35 @@ pre code {
 
 .post-content {
   margin-top: 1.5rem;
+  line-height: var(--post-content-line-height, inherit);
+  font-weight: var(--post-content-font-weight, 400);
+}
+
+.post-title,
+.post-content {
+  font-family: var(--post-font-family, var(--font-serif));
+  font-synthesis: var(--post-font-synthesis, auto);
+  letter-spacing: var(--post-letter-spacing, normal);
+}
+
+.post:lang(en) {
+  --post-font-family: var(--font-serif);
+  --post-font-synthesis: auto;
+  --post-letter-spacing: normal;
+  --post-title-font-weight: 700;
+  --post-content-font-weight: 400;
+  --post-title-line-height: 1.2;
+  --post-content-line-height: 1.75;
+}
+
+.post:lang(hi) {
+  --post-font-family: var(--font-serif-devanagari);
+  --post-font-synthesis: none;
+  --post-letter-spacing: normal;
+  --post-title-font-weight: 700;
+  --post-content-font-weight: 400;
+  --post-title-line-height: 1.4;
+  --post-content-line-height: 1.85;
 }
 
 .post-content table {

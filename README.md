@@ -84,6 +84,19 @@ button in the header or on the landing page.
 The permalink format is `/:categories/:title/`. Scheduling a post does not
 change its URL.
 
+### Post language and typography
+
+Posts default to `lang: en`. Set `lang: hi` for Hindi, or `lang: auto` to have
+the Jekyll build detect Devanagari script in the post title and body. Automatic
+detection currently maps Devanagari to Hindi; set the language explicitly when
+using a language that shares that script. The resolved language is emitted on
+the document, article, and article content so CSS `:lang()` rules can select
+script-appropriate typography. English keeps Fraunces; Hindi uses Noto Serif
+Devanagari with system fallbacks. Add script recognition to
+`_plugins/post_language.rb` when needed, and add language-specific font tokens
+and `:lang()` design settings in `assets/css/main.scss` when extending the
+system.
+
 ## Scheduled publishing
 
 Scheduled posts use Jekyll's normal future-date behavior and a GitHub Action
@@ -237,6 +250,7 @@ boundary.
 | --- | --- |
 | `_posts/netsec/`, `_posts/literature/` | Blog posts |
 | `_layouts/`, `_includes/`, `_sass/` | Jekyll layouts, shared markup, and styles |
+| `_plugins/post_language.rb` | Resolves post language and optional script-based detection |
 | `admin/config.yml` | Decap collections, GitHub backend, and media settings |
 | `assets/css/main.scss` | Shared responsive styles, including the landing-page split backdrops |
 | `assets/img/hans.png`, `assets/img/giphy.gif` | Low-opacity human and developer landing-page artwork |
