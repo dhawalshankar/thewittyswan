@@ -8,7 +8,7 @@ layout: default
   {% for post in site.posts %}
   <li>
     <span class="post-list-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-    <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <a class="post-list-title" href="{{ post.url | relative_url }}" lang="{{ post.lang | default: 'en' | escape }}">{{ post.title }}</a>
     <span class="post-list-tag">[{{ post.categories | first }}]</span>
   </li>
   {% endfor %}

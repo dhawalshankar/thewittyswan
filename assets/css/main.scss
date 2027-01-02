@@ -449,9 +449,17 @@ pre code {
 .post-list-title {
   flex: 1;
   font-size: 1.05rem;
+  font-family: var(--font-serif);
   text-decoration: none;
   color: var(--text);
   font-weight: 500;
+}
+
+.post-list-title:lang(hi) {
+  font-family: var(--font-serif-devanagari);
+  font-synthesis: none;
+  letter-spacing: normal;
+  line-height: 1.85;
 }
 
 .post-list-title:hover {
